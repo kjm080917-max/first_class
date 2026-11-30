@@ -339,3 +339,30 @@
   .menu-page .hero-sec .hero-copy { bottom: 48px; }
   .menu-page .hero-sec .hero-copy p { font-size: 14px; }
 }
+
+
+/* 메뉴 페이지 헤더 로고 표시 보정 */
+.menu-page .site-header{z-index:1000}
+.menu-page .site-header__logo{
+  display:flex;
+  flex:0 0 109px;
+  align-items:center;
+  justify-content:flex-start;
+  min-width:109px;
+  min-height:64px;
+  visibility:visible;
+  opacity:1;
+}
+.menu-page .site-header__logo img{
+  display:block;
+  width:109px;
+  height:64px;
+  max-width:none;
+  object-fit:contain;
+  visibility:visible;
+  opacity:1;
+}
+@media(max-width:1024px){
+  .menu-page .site-header__logo{flex-basis:78px;min-width:78px;min-height:48px}
+  .menu-page .site-header__logo img{width:78px;height:48px}
+}
