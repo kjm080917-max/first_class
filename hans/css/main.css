@@ -1473,3 +1473,53 @@ html {
     outline: 2px solid var(--color-brand-orange);
     outline-offset: 6px;
 }
+
+/* 서브페이지 공통 푸터 콘텐츠 표시 보정 */
+.site-footer__inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+.site-footer__company {
+  display: block !important;
+  flex: 1 1 auto;
+  min-width: 0;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.site-footer__logo {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.site-footer__logo img {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.site-footer__info {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: rgba(190, 190, 190, .9);
+}
+.site-footer__info p {
+  color: inherit;
+}
+.site-footer__nav {
+  flex: 0 0 140px;
+}
+@media (max-width: 1024px) {
+  .site-footer__inner {
+    flex-direction: column;
+    gap: 32px;
+  }
+  .site-footer__company {
+    width: 100%;
+  }
+  .site-footer__nav {
+    flex: none;
+    width: 100%;
+  }
+}
