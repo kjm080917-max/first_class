@@ -1,140 +1,105 @@
-/* 스페셜 케이크 - 메인 페이지의 오렌지 / 크림 컬러와 굵은 타이포그래피에 맞춘 스타일 */
-.special-page{
-  --sp-orange:#ff552e;
-  --sp-cream:#f6f3f0;
-  --sp-peach:#fff0e5;
-  --sp-ink:#222;
-  --sp-gray:#4b4746;
-  color:var(--sp-ink);
-  background:#fff;
-  overflow:hidden;
-}
+/* 스페셜 케이크 - 메인 페이지의 여백, 오렌지 포인트, 크림 배경에 맞춘 스타일 */
+.special-page{--sp-orange:#ff552e;--sp-cream:#f6f3f0;--sp-peach:#e9dcd3;--sp-ink:#222;--sp-gray:#4b4746;color:var(--sp-ink);background:#fff;overflow:hidden}
 .special-page *{box-sizing:border-box}
 .special-page img{display:block;width:100%;height:100%;object-fit:cover}
 .special-page a{text-decoration:none}
 
-.sp-hero{
-  position:relative;
-  display:flex;
-  align-items:center;
-  min-height:700px;
-  height:min(760px,calc(100vh - 90px));
-  margin-top:90px;
-  overflow:hidden;
-  background:var(--sp-cream);
-}
-.sp-hero__image{position:absolute;inset:0 0 0 34%;overflow:hidden}
-.sp-hero__image:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,var(--sp-cream) 0%,rgba(246,243,240,.72) 15%,rgba(34,34,34,.05) 75%)}
+/* 메인 페이지 슬라이드처럼 이미지 중심의 히어로 */
+.sp-hero{position:relative;height:min(680px,72vh);min-height:460px;margin-top:90px;overflow:hidden;background:#d8d1cc}
+.sp-hero__image{position:absolute;inset:0}
+.sp-hero__image:after{position:absolute;inset:0;content:"";background:linear-gradient(0deg,rgba(0,0,0,.38),rgba(0,0,0,.02) 65%)}
 .sp-hero__image img{object-position:center 48%}
-.sp-hero__copy{position:relative;z-index:1;width:min(650px,58%);margin-left:max(calc((100% - 1240px)/2),7%);padding:50px 0}
-.sp-hero__eyebrow,.sp-order__eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 26px;color:var(--sp-orange);font-size:14px;font-weight:800;letter-spacing:-.02em}
-.sp-hero__eyebrow:before,.sp-order__eyebrow:before{display:block;width:34px;height:2px;background:var(--sp-orange);content:""}
-.sp-hero h1{margin:0;color:var(--sp-ink);font-size:clamp(58px,7.2vw,104px);font-weight:850;line-height:1.08;letter-spacing:-.085em;word-break:keep-all}
-.sp-hero h1 em,.sp-section-title h2 em,.sp-order h2 em{color:var(--sp-orange);font-style:normal}
-.sp-hero__description{margin:28px 0 0;color:var(--sp-gray);font-size:16px;line-height:1.9;word-break:keep-all}
-.sp-button{display:inline-flex;align-items:center;justify-content:space-between;gap:46px;min-width:205px;margin-top:34px;padding:17px 20px;background:var(--sp-orange);color:#fff;font-size:14px;font-weight:700;transition:background .2s,transform .2s}
-.sp-button span{font-size:20px;line-height:1}
+.sp-hero__copy{position:absolute;z-index:1;left:50%;bottom:12%;width:min(90%,900px);text-align:center;color:#fff;transform:translateX(-50%);text-shadow:0 2px 18px rgba(0,0,0,.2)}
+.sp-hero__eyebrow{margin:0 0 16px;font-size:15px;font-weight:700;letter-spacing:-.02em}
+.sp-hero h1{margin:0;font-size:clamp(48px,7vw,94px);font-weight:850;line-height:1.08;letter-spacing:-.075em;word-break:keep-all}
+.sp-hero h1 em{color:var(--sp-orange);font-style:normal}
+.sp-hero__description{margin:18px 0 0;font-size:15px;line-height:1.8;word-break:keep-all}
+.sp-button{display:inline-flex;align-items:center;justify-content:center;gap:26px;min-width:150px;margin-top:25px;padding:13px 20px;border-radius:30px;background:var(--sp-orange);color:#fff;font-size:13px;font-weight:700;transition:transform .2s,background .2s}
+.sp-button span{font-size:17px}
 .sp-button:hover{background:#e94724;transform:translateY(-3px)}
 
-.sp-intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px;width:min(1240px,calc(100% - 64px));min-height:340px;margin:auto;padding:90px 0}
-.sp-intro__heading{display:flex;align-items:flex-start;gap:22px}
-.sp-deco-line{flex:0 0 6px;width:6px;height:100px;margin-top:8px;background:var(--sp-orange)}
-.sp-intro h2{margin:0;font-size:clamp(38px,4.5vw,62px);font-weight:850;line-height:1.18;letter-spacing:-.075em}
-.sp-intro__text{padding-left:35px;border-left:1px solid #e5ded8}
-.sp-intro__text p:first-child{margin:0 0 14px;color:var(--sp-orange);font-size:17px;font-weight:800}
-.sp-intro__text p:last-child{margin:0;color:var(--sp-gray);font-size:15px;line-height:1.9;word-break:keep-all}
+/* 메인 페이지의 중앙 카피처럼 여백을 살린 소개 */
+.sp-intro{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:360px;padding:90px 24px;text-align:center}
+.sp-intro__heading{position:relative}
+.sp-deco-line{display:block;width:38px;height:3px;margin:0 auto 24px;background:var(--sp-orange)}
+.sp-intro h2{margin:0;font-size:clamp(36px,4.5vw,60px);font-weight:850;line-height:1.25;letter-spacing:-.075em}
+.sp-intro__text{margin-top:22px}
+.sp-intro__text p:first-child{margin:0 0 8px;color:var(--sp-orange);font-size:15px;font-weight:800}
+.sp-intro__text p:last-child{margin:0;color:var(--sp-gray);font-size:14px;line-height:1.8;word-break:keep-all}
 
-.sp-collection{padding:110px 0 125px;background:var(--sp-cream)}
-.sp-section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;width:min(1240px,calc(100% - 64px));margin:0 auto 48px}
-.sp-section-title>div>p{margin:0 0 16px;color:var(--sp-orange);font-size:15px;font-weight:800}
-.sp-section-title h2{margin:0;font-size:clamp(42px,5.2vw,72px);font-weight:850;line-height:1.12;letter-spacing:-.08em}
-.sp-section-title>span{padding-bottom:8px;color:var(--sp-gray);font-size:14px}
-.sp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:min(1240px,calc(100% - 64px));margin:auto}
-.sp-card{min-width:0;background:#fff;transition:transform .25s,box-shadow .25s}
-.sp-card:hover{transform:translateY(-7px);box-shadow:0 18px 36px rgba(65,42,30,.10)}
-.sp-card__image{height:360px;overflow:hidden;background:#e9dfd6}
-.sp-card__image img{transition:transform .55s}
-.sp-card:hover .sp-card__image img{transform:scale(1.045)}
-.sp-card__body{display:grid;grid-template-columns:34px 1fr 24px;align-items:center;gap:12px;min-height:125px;padding:22px 20px}
-.sp-card__number{align-self:start;color:var(--sp-orange);font-size:13px;font-weight:800}
+/* 케이크 사진이 주인공이 되는 심플한 메뉴형 진열 */
+.sp-collection{padding:100px 0 115px;background:var(--sp-cream)}
+.sp-section-title{width:min(1180px,calc(100% - 64px));margin:0 auto 48px;text-align:center}
+.sp-section-title>div>p{margin:0 0 13px;color:var(--sp-orange);font-size:12px;font-weight:800;letter-spacing:.12em}
+.sp-section-title h2{margin:0;font-size:clamp(36px,4.5vw,58px);font-weight:850;line-height:1.2;letter-spacing:-.075em}
+.sp-section-title h2 em{color:var(--sp-orange);font-style:normal}
+.sp-section-title>span{display:block;margin-top:15px;color:var(--sp-gray);font-size:13px}
+.sp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;width:min(1180px,calc(100% - 64px));margin:auto}
+.sp-card{min-width:0;text-align:center}
+.sp-card__image{height:340px;overflow:hidden;background:#fff}
+.sp-card__image img{object-fit:contain;transition:transform .5s}
+.sp-card:hover .sp-card__image img{transform:scale(1.04)}
+.sp-card__body{position:relative;padding:22px 8px 0}
+.sp-card__number{display:block;margin-bottom:9px;color:var(--sp-orange);font-size:12px;font-weight:800}
 .sp-card__body h3{margin:0 0 8px;font-size:23px;font-weight:850;letter-spacing:-.06em}
-.sp-card__body p{margin:0;color:#77706b;font-size:13px;line-height:1.6;word-break:keep-all}
-.sp-card__arrow{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid #e8dcd5;border-radius:50%;color:var(--sp-orange);font-size:16px}
+.sp-card__body p{margin:0;color:#77706b;font-size:13px;line-height:1.7;word-break:keep-all}
+.sp-card__arrow{display:none}
 
-.sp-order{display:grid;grid-template-columns:1fr 1fr;background:var(--sp-orange);color:#fff}
-.sp-order__photo{min-height:650px;overflow:hidden}
-.sp-order__photo img{object-position:center;transition:transform .7s}
-.sp-order:hover .sp-order__photo img{transform:scale(1.025)}
-.sp-order__content{align-self:center;width:min(570px,calc(100% - 100px));margin:85px auto}
-.sp-order__eyebrow{color:#fff}
-.sp-order__eyebrow:before{background:#fff}
-.sp-order h2{margin:0 0 38px;font-size:clamp(38px,4.2vw,58px);font-weight:850;line-height:1.2;letter-spacing:-.07em}
-.sp-order h2 em{color:#ffe0d3}
-.sp-order ol{margin:0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.45)}
-.sp-order li{display:flex;gap:22px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.45)}
-.sp-order li>span{padding-top:2px;color:#ffe0d3;font-size:14px;font-weight:800}
-.sp-order li h3{margin:0 0 7px;font-size:18px;font-weight:800}
-.sp-order li p{margin:0;color:rgba(255,255,255,.84);font-size:13px;line-height:1.7;word-break:keep-all}
-.sp-button--dark{background:var(--sp-ink);color:#fff}
-.sp-button--dark:hover{background:#fff;color:var(--sp-orange)}
+/* 주문 안내는 메인 하단의 크림/베이지 톤을 활용 */
+.sp-order{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:#f4efeb}
+.sp-order__photo{min-height:570px;overflow:hidden}
+.sp-order__photo img{object-fit:cover;object-position:center}
+.sp-order__content{align-self:center;width:min(560px,calc(100% - 90px));margin:75px auto}
+.sp-order__eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 18px;color:var(--sp-orange);font-size:13px;font-weight:800}
+.sp-order__eyebrow:before{width:28px;height:2px;background:var(--sp-orange);content:""}
+.sp-order h2{margin:0 0 30px;font-size:clamp(36px,4vw,54px);font-weight:850;line-height:1.2;letter-spacing:-.075em}
+.sp-order h2 em{color:var(--sp-orange);font-style:normal}
+.sp-order ol{margin:0;padding:0;list-style:none;border-top:1px solid #d9cec7}
+.sp-order li{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid #d9cec7}
+.sp-order li>span{padding-top:2px;color:var(--sp-orange);font-size:13px;font-weight:800}
+.sp-order li h3{margin:0 0 6px;font-size:17px;font-weight:800}
+.sp-order li p{margin:0;color:#716964;font-size:13px;line-height:1.7;word-break:keep-all}
+.sp-button--dark{background:var(--sp-orange);color:#fff}
 
-.sp-bottom{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:75px max(calc((100% - 1240px)/2),32px);background:var(--sp-peach)}
-.sp-bottom p{margin:0 0 10px;color:var(--sp-orange);font-size:15px;font-weight:800}
-.sp-bottom h2{margin:0;font-size:clamp(30px,3.7vw,48px);font-weight:850;letter-spacing:-.07em}
-.sp-bottom>a{display:inline-flex;align-items:center;gap:38px;flex:0 0 auto;padding:18px 22px;background:var(--sp-orange);color:#fff;font-size:14px;font-weight:700;transition:transform .2s}
+/* 마지막 매장 찾기 CTA */
+.sp-bottom{display:flex;align-items:center;justify-content:center;gap:45px;padding:65px 24px;background:#fff;text-align:left}
+.sp-bottom p{margin:0 0 8px;color:var(--sp-orange);font-size:13px;font-weight:800}
+.sp-bottom h2{margin:0;font-size:clamp(26px,3.4vw,42px);font-weight:850;letter-spacing:-.07em}
+.sp-bottom>a{display:inline-flex;align-items:center;gap:25px;padding:14px 23px;border-radius:30px;background:var(--sp-orange);color:#fff;font-size:13px;font-weight:700;transition:transform .2s}
 .sp-bottom>a:hover{transform:translateY(-3px)}
-.sp-bottom>a span{font-size:19px}
+.sp-bottom>a span{font-size:17px}
 
 @media(max-width:900px){
-  .sp-hero{min-height:610px;height:68vh}
-  .sp-hero__image{left:22%}
-  .sp-hero__copy{width:68%;margin-left:6%}
-  .sp-intro{gap:28px}
-  .sp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sp-card:last-child{grid-column:1/-1}
-  .sp-card:last-child .sp-card__image{height:420px}
-  .sp-order{grid-template-columns:1fr}
-  .sp-order__photo{min-height:480px;max-height:560px}
-  .sp-order__content{width:min(650px,calc(100% - 64px));margin:70px auto}
+ .sp-hero{height:58vh;min-height:420px}
+ .sp-cards{gap:18px}
+ .sp-card__image{height:280px}
+ .sp-order{grid-template-columns:1fr}
+ .sp-order__photo{min-height:420px;max-height:500px}
+ .sp-order__content{width:min(650px,calc(100% - 64px));margin:60px auto}
 }
 @media(max-width:600px){
-  .sp-hero{min-height:650px;height:calc(100svh - 60px);margin-top:60px;align-items:flex-end}
-  .sp-hero__image{inset:0}
-  .sp-hero__image:after{background:linear-gradient(0deg,rgba(246,243,240,.98) 0%,rgba(246,243,240,.86) 42%,rgba(246,243,240,.08) 100%)}
-  .sp-hero__image img{object-position:58% top}
-  .sp-hero__copy{width:calc(100% - 48px);margin:0 24px 58px;padding:0}
-  .sp-hero__eyebrow{margin-bottom:18px;font-size:13px}
-  .sp-hero h1{font-size:clamp(48px,13vw,68px)}
-  .sp-hero__description{margin-top:18px;font-size:14px}
-  .sp-button{min-width:190px;margin-top:25px;padding:15px 17px}
-  .sp-intro{display:block;width:calc(100% - 48px);min-height:0;padding:68px 0}
-  .sp-intro__heading{gap:16px}
-  .sp-deco-line{height:78px}
-  .sp-intro h2{font-size:37px}
-  .sp-intro__text{margin:28px 0 0 22px;padding-left:18px}
-  .sp-intro__text p:first-child{font-size:15px}
-  .sp-intro__text p:last-child{font-size:13px}
-  .sp-collection{padding:72px 0 80px}
-  .sp-section-title{display:block;width:calc(100% - 48px);margin-bottom:30px}
-  .sp-section-title>div>p{margin-bottom:12px;font-size:13px}
-  .sp-section-title h2{font-size:42px}
-  .sp-section-title>span{display:block;margin-top:17px;font-size:13px}
-  .sp-cards{grid-template-columns:1fr;width:calc(100% - 48px);gap:20px}
-  .sp-card:last-child{grid-column:auto}
-  .sp-card__image,.sp-card:last-child .sp-card__image{height:auto;aspect-ratio:1/1}
-  .sp-card__body{min-height:105px;padding:17px 15px}
-  .sp-card__body h3{font-size:21px}
-  .sp-card__body p{font-size:12px}
-  .sp-order__photo{min-height:360px;max-height:420px}
-  .sp-order__content{width:calc(100% - 48px);margin:58px auto}
-  .sp-order h2{margin-bottom:28px;font-size:38px}
-  .sp-order li{gap:17px;padding:18px 0}
-  .sp-order li h3{font-size:16px}
-  .sp-order li p{font-size:12px}
-  .sp-bottom{align-items:flex-start;flex-direction:column;padding:58px 24px 62px}
-  .sp-bottom h2{font-size:31px}
-  .sp-bottom>a{padding:15px 18px}
+ .sp-hero{height:70vh;min-height:500px;margin-top:60px}
+ .sp-hero__copy{bottom:9%;width:calc(100% - 40px)}
+ .sp-hero__eyebrow{font-size:13px}
+ .sp-hero h1{font-size:clamp(44px,12vw,64px)}
+ .sp-hero__description{font-size:13px}
+ .sp-intro{min-height:300px;padding:70px 24px}
+ .sp-intro h2{font-size:36px}
+ .sp-intro__text p:last-child{font-size:13px}
+ .sp-collection{padding:70px 0 78px}
+ .sp-section-title{width:calc(100% - 44px);margin-bottom:28px}
+ .sp-section-title h2{font-size:38px}
+ .sp-cards{grid-template-columns:1fr;width:calc(100% - 48px);gap:38px}
+ .sp-card__image{height:auto;aspect-ratio:1/1}
+ .sp-card__body{padding-top:16px}
+ .sp-card__body h3{font-size:21px}
+ .sp-order__photo{min-height:330px;max-height:390px}
+ .sp-order__content{width:calc(100% - 48px);margin:52px auto}
+ .sp-order h2{font-size:36px}
+ .sp-order li{gap:15px;padding:16px 0}
+ .sp-order li h3{font-size:16px}
+ .sp-order li p{font-size:12px}
+ .sp-bottom{align-items:center;flex-direction:column;gap:22px;padding:52px 24px;text-align:center}
+ .sp-bottom h2{font-size:28px}
 }
-@media(prefers-reduced-motion:reduce){
-  .special-page *{scroll-behavior:auto!important;transition:none!important}
-}
+@media(prefers-reduced-motion:reduce){.special-page *{scroll-behavior:auto!important;transition:none!important}}
