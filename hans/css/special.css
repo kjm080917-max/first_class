@@ -114,3 +114,62 @@
  .sp-card__image{border-radius:14px}
  .sp-order__photo{border-radius:14px}
 }
+
+/* 케이크 컬렉션: 큰 시즌 케이크 + 우측 보조 카드의 비대칭 구성 */
+.sp-collection{padding:112px 0 125px;background:#f5f1ee}
+.sp-section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;width:min(1180px,calc(100% - 64px));margin:0 auto 42px;text-align:left}
+.sp-section-title>div>p{margin:0 0 15px;color:var(--sp-orange);font-size:13px;font-weight:800;letter-spacing:0}
+.sp-section-title h2{font-size:clamp(38px,4.4vw,58px);line-height:1.16;letter-spacing:-.08em}
+.sp-section-title>span{max-width:230px;margin:0 0 7px;text-align:right;line-height:1.7}
+.sp-cards{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:22px;width:min(1180px,calc(100% - 64px));margin:auto}
+.sp-card{overflow:hidden;border-radius:18px;background:#fff;text-align:left}
+.sp-card__image{height:100%;min-height:0;overflow:hidden;background:#eee5de;border-radius:0}
+.sp-card__image img{width:100%;height:100%;object-fit:cover;transition:transform .65s}
+.sp-card:hover .sp-card__image img{transform:scale(1.045)}
+.sp-card--season{display:grid;grid-template-rows:minmax(420px,1fr) auto;min-height:570px}
+.sp-card--season .sp-card__image img{object-position:center}
+.sp-card__body{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 26px 24px}
+.sp-card__number{display:none}
+.sp-card__body h3{margin:0 0 7px;font-size:24px;font-weight:850;letter-spacing:-.06em}
+.sp-card__body p{margin:0;color:#77706b;font-size:13px;line-height:1.7}
+.sp-card__arrow{display:flex;flex:0 0 38px;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#fff0e9;color:var(--sp-orange);font-size:19px;transition:background .2s,color .2s}
+.sp-card:hover .sp-card__arrow{background:var(--sp-orange);color:#fff}
+.sp-card__side{display:grid;grid-template-rows:1fr 1fr;gap:22px;min-height:570px}
+.sp-card__side .sp-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(190px,.95fr);min-height:0}
+.sp-card__side .sp-card__image{height:100%;min-height:245px}
+.sp-card__side .sp-card__image img{object-fit:cover}
+.sp-card__side .sp-card__body{align-items:flex-start;justify-content:center;flex-direction:column;padding:25px}
+.sp-card__side .sp-card__body h3{font-size:21px}
+.sp-card__side .sp-card__body p{max-width:210px}
+.sp-card__side .sp-card__arrow{margin-top:12px}
+
+@media(max-width:900px){
+ .sp-collection{padding:85px 0 95px}
+ .sp-cards{grid-template-columns:1fr}
+ .sp-card--season{min-height:0;grid-template-rows:440px auto}
+ .sp-card__side{grid-template-columns:1fr 1fr;grid-template-rows:1fr;min-height:300px}
+ .sp-card__side .sp-card{grid-template-columns:1fr;grid-template-rows:220px auto}
+ .sp-card__side .sp-card__image{min-height:0}
+ .sp-card__side .sp-card__body{padding:18px}
+ .sp-card__side .sp-card__body h3{font-size:19px}
+ .sp-card__side .sp-card__arrow{margin-top:8px}
+}
+@media(max-width:600px){
+ .sp-collection{padding:68px 0 76px}
+ .sp-section-title{display:block;width:calc(100% - 44px);margin-bottom:25px}
+ .sp-section-title h2{font-size:36px}
+ .sp-section-title>span{max-width:none;margin:13px 0 0;text-align:left;font-size:12px}
+ .sp-cards{width:calc(100% - 36px);gap:15px}
+ .sp-card{border-radius:14px}
+ .sp-card--season{grid-template-rows:300px auto}
+ .sp-card__body{padding:18px 18px 20px}
+ .sp-card__body h3{font-size:21px}
+ .sp-card__body p{font-size:12px}
+ .sp-card__side{grid-template-columns:1fr;grid-template-rows:auto auto;gap:15px;min-height:0}
+ .sp-card__side .sp-card{grid-template-columns:42% 1fr;grid-template-rows:1fr;min-height:155px}
+ .sp-card__side .sp-card__image{height:100%;min-height:155px}
+ .sp-card__side .sp-card__body{justify-content:center;padding:15px}
+ .sp-card__side .sp-card__body h3{font-size:17px}
+ .sp-card__side .sp-card__body p{font-size:11px}
+ .sp-card__side .sp-card__arrow{width:30px;height:30px;flex-basis:30px;margin-top:8px;font-size:15px}
+}
