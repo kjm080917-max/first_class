@@ -5,3 +5,47 @@
 
 /* 스페셜 케이크 카드 이미지 */
 .special-card__image img{display:block;width:100%;height:100%;object-fit:cover;}
+
+
+/* SPECIAL PAGE REDESIGN */
+.special-hero{position:relative;isolation:isolate;height:clamp(500px,48vw,680px);margin-top:90px;overflow:hidden;background:#29221e;color:#fff}
+.special-hero__image,.special-hero__shade{position:absolute;inset:0}
+.special-hero__image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;opacity:.78}
+.special-hero__shade{background:linear-gradient(90deg,rgba(25,20,17,.78) 0%,rgba(25,20,17,.42) 48%,rgba(25,20,17,.08) 100%)}
+.special-hero__copy{position:absolute;top:50%;left:max(calc((100% - 1200px)/2),6%);transform:translateY(-50%);max-width:760px}
+.special-hero__copy>p{margin:0 0 24px;color:#ffd1b9;font-size:12px;font-weight:800;letter-spacing:.2em}
+.special-hero__copy h1{margin:0;font-size:clamp(52px,7vw,100px);font-weight:800;line-height:.98;letter-spacing:-.065em}
+.special-hero__copy h1 em{color:#ff805c;font-style:normal}
+.special-hero__copy>span{display:block;margin-top:28px;color:rgba(255,255,255,.88);font-size:clamp(15px,1.4vw,19px);letter-spacing:-.02em}
+.special-hero__scroll{position:absolute;right:max(calc((100% - 1200px)/2),6%);bottom:38px;display:flex;align-items:center;gap:18px;color:#fff;font-size:10px;font-weight:700;letter-spacing:.16em;text-decoration:none}
+.special-hero__scroll b{font-size:20px;font-weight:400}
+.special-tabs{position:sticky;top:90px;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px)}
+.special-tabs a,.special-tabs .site-nav__label{padding:4px 0;font-size:12px;letter-spacing:.08em}
+.special-tabs .site-nav__label{color:#aaa}
+.special-intro{align-items:end;padding-block:116px 94px}
+.special-heading h2{font-size:clamp(38px,4.8vw,68px);font-weight:800;letter-spacing:-.06em}
+.special-intro__text{max-width:470px;margin-left:auto;font-size:16px}
+.special-collection{padding:110px 0 130px;background:#f7f3ef}
+.special-section-title{margin-bottom:60px}
+.special-section-title h2{font-size:clamp(42px,5vw,68px);font-weight:800}
+.special-card-grid{gap:22px}
+.special-card{border-radius:18px;box-shadow:0 12px 35px rgba(49,35,26,.055);transition:transform .35s ease,box-shadow .35s ease}
+.special-card:hover{transform:translateY(-7px);box-shadow:0 20px 44px rgba(49,35,26,.11)}
+.special-card__image{aspect-ratio:1.12/1;overflow:hidden;background:#eee6df}
+.special-card__image img{transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.special-card:hover .special-card__image img{transform:scale(1.045)}
+.special-card__copy{padding:28px 30px 34px}
+.special-card__label{font-size:10px;letter-spacing:.18em}
+.special-card h3{font-size:25px;font-weight:800}
+.special-card__copy>p:last-child{font-size:14px}
+.special-order{padding:120px 0;background:#fff}
+.special-order__inner{align-items:start}
+.special-steps li{gap:22px;padding:30px 0}
+.special-steps li:before{content:counter(special-step,decimal-leading-zero);counter-increment:special-step;flex:0 0 42px;color:#ff552e;font-size:13px;font-weight:800;letter-spacing:.08em}
+.special-steps{counter-reset:special-step}
+.special-steps h3{font-size:20px;font-weight:750}
+.special-faq{padding-block:110px 130px}
+.special-faq summary{font-size:16px}
+@media(max-width:1024px){.special-hero{margin-top:60px;height:560px}.special-tabs{top:60px}.special-hero__copy{left:32px}.special-hero__scroll{right:32px}.special-intro{padding-block:82px 70px}.special-collection{padding:82px 0 90px}}
+@media(max-width:600px){.special-hero{height:500px}.special-hero__image img{object-position:58% center}.special-hero__shade{background:linear-gradient(90deg,rgba(25,20,17,.72),rgba(25,20,17,.24))}.special-hero__copy{left:24px;right:24px}.special-hero__copy h1{font-size:clamp(48px,13vw,66px)}.special-hero__copy>span{max-width:260px;line-height:1.7}.special-hero__scroll{right:24px;bottom:24px}.special-tabs{gap:24px;justify-content:flex-start;padding:18px 20px}.special-tabs a,.special-tabs .site-nav__label{font-size:11px}.special-intro{padding-block:68px 60px}.special-intro__text{font-size:14px}.special-collection{padding:70px 0}.special-section-title{margin-bottom:34px}.special-card-grid{gap:18px}.special-card__image{aspect-ratio:1.2/1}.special-card__copy{padding:22px}.special-card h3{font-size:22px}.special-order{padding:76px 0}.special-faq{padding-block:72px 90px}}
+@media(prefers-reduced-motion:reduce){.special-card,.special-card__image img{transition:none}}
