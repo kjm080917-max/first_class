@@ -188,3 +188,10 @@
 @media(max-width:1024px){
   .site-footer__inner{flex-direction:column}
 }
+
+/* 스페셜 페이지 하단 매장 유도 배너 제거 */
+body:has(.special-page) .sp-bottom,
+body:has(.special-page) .store-franchise,
+body:has(.special-page) .store-cta {
+  display: none !important;
+}
