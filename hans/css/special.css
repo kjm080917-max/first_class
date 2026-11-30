@@ -195,3 +195,9 @@ body:has(.special-page) .store-franchise,
 body:has(.special-page) .store-cta {
   display: none !important;
 }
+
+/* 스페셜 케이크 히어로 CTA 제거 */
+.sp-hero__copy a,
+.sp-hero__copy button {
+  display: none !important;
+}
