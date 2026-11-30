@@ -165,3 +165,26 @@
  .sp-card__side .sp-card__body p{font-size:11px}
  .sp-card__side .sp-card__arrow{width:30px;height:30px;flex-basis:30px;margin-top:8px;font-size:15px}
 }
+
+
+/* 스페셜 페이지 푸터 표시 보정 */
+.site-footer{
+  display:block !important;
+  position:relative;
+  z-index:2;
+  width:100%;
+  min-height:0;
+  height:auto;
+  visibility:visible;
+  opacity:1;
+  clear:both;
+  background:#222;
+}
+.site-footer__inner{
+  display:flex;
+  visibility:visible;
+  opacity:1;
+}
+@media(max-width:1024px){
+  .site-footer__inner{flex-direction:column}
+}
