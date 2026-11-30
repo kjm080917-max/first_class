@@ -103,3 +103,14 @@
  .sp-bottom h2{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){.special-page *{scroll-behavior:auto!important;transition:none!important}}
+
+/* 히어로를 제외한 주요 이미지와 콘텐츠에 모서리 둥글기 적용 */
+.sp-card__image{border-radius:16px}
+.sp-order__photo{border-radius:16px}
+.sp-order__content{border-radius:16px}
+.sp-button{border-radius:30px}
+.sp-bottom>a{border-radius:30px}
+@media(max-width:600px){
+ .sp-card__image{border-radius:14px}
+ .sp-order__photo{border-radius:14px}
+}
