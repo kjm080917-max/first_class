@@ -59,17 +59,17 @@
     const visibleEvents = filteredEvents.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
     grid.innerHTML = visibleEvents.map(event => {
-        =  === "" ? "진행중인 이벤트" : "종료된 이벤트";
-        =  === "" ? "" : "";
-       `
+      const statusText = event.status === "ongoing" ? "진행중인 이벤트" : "종료된 이벤트";
+      const statusClass = event.status === "ongoing" ? "is-ongoing" : "is-ended";
+      return `
         <a class="event-card" href="event-detail.html?id=${encodeURIComponent(event.id)}">
           <div class="event-card__image">
             <span class="event-card__placeholder">이미지 등록 예정</span>
             <img src="${event.image}" alt="${event.title}" loading="lazy">
           </div>
           <div class="event-card__content">
-            <p class="event-card__status ${statusClass}">${}</p>
-            <h2 class="event-card__title">${} (${})</h2>
+            <p class="event-card__status ${statusClass}">${statusText}</p>
+            <h2 class="event-card__title">${event.title} (${event.period})</h2>
           </div>
         </a>`;
     }).join("");
@@ -85,13 +85,13 @@
 
   function renderPagination(pageCount) {
     const pageButtons = Array.from({ length: pageCount }, (_, index) => {
-        =  + 1;
-       `<button type="button" class="event-pagination__number ${page === currentPage ? "is-current" : ""}" data-page="${page}" aria-label="${page}페이지" aria-current="${page === currentPage ? "page" : "false"}">${}</button>`;
-    }).("");
+      const page = index + 1;
+      return `<button type="button" class="event-pagination__number ${page === currentPage ? "is-current" : ""}" data-page="${page}" aria-label="${page}페이지" aria-current="${page === currentPage ? "page" : "false"}">${page}</button>`;
+    }).join("");
 
-     = `
+    pagination.innerHTML = `
       <button type="button" class="event-pagination__arrow" data-page="${Math.max(1, currentPage - 1)}" aria-label="이전 페이지" ${currentPage === 1 ? "disabled" : ""}>‹</button>
-      ${}
+      ${pageButtons}
       <button type="button" class="event-pagination__arrow" data-page="${Math.min(pageCount, currentPage + 1)}" aria-label="다음 페이지" ${currentPage === pageCount ? "disabled" : ""}>›</button>`;
   }
 
@@ -109,12 +109,12 @@
   });
 
   pagination.addEventListener("click", event => {
-      = ("[]");
-     (! || ) ;
-     = ();
-    ();
+    const button = event.target.closest("button[data-page]");
+    if (!button || button.disabled) return;
+    currentPage = Number(button.dataset.page);
+    renderCards();
   });
 
-  ();
+  renderCards();
 })();
 </script><script src="js/event.js"></script></body></html>
