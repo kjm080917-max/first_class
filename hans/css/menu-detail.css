@@ -270,7 +270,7 @@ html { scroll-padding-top: var(--header-height); }
   align-items: center;
   justify-content: center;
   aspect-ratio: 4 / 3;
-  padding: 18px;
+  padding: 0;
   background: var(--color-bage);
 }
 .menu-detail__related-image img {
@@ -412,7 +412,7 @@ html { scroll-padding-top: var(--header-height); }
   }
   .menu-detail__related-image {
     aspect-ratio: 1 / 1;
-    padding: 12px;
+    padding: 0;
   }
   .menu-detail__related-copy {
     align-self: center;
