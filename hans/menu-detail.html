@@ -151,16 +151,16 @@
   $("detail-title").textContent=product.name;
   $("detail-english").textContent=product.english;
   $("detail-description").textContent=product.description;
-  $("detail-recommendations").innerHTML=product.recommend.map(line=>"<li>"++"</li>").join("");
+  $("detail-recommendations").innerHTML=product.recommend.map(line=>"<li>"+line+"</li>").join("");
   const facts=[["사이즈",product.size],["가격",product.price],["보관 방법",product.storage],["소비 기한",product.expiry],["예약 안내",product.booking],["원재료·알레르기 정보",product.allergy]];
-  $("detail-facts").innerHTML=facts.map(([label,value])=>"<div><dt>"++"</dt><dd>"++"</dd></div>").("");
+  $("detail-facts").innerHTML=facts.map(([label,value])=>"<div><dt>"+label+"</dt><dd>"+value+"</dd></div>").join("");
 
-   =$(""), =$("");
-   =0;
-   (){
-    =(+)%;
-     =[];
-    ='<img src="'+src+'" alt="'+product.name+'">';
+  const visual=$("detail-image"), dots=$("detail-dots");
+  let imageIndex=0;
+  function showImage(index){
+    imageIndex=(index+product.images.length)%product.images.length;
+    const src=product.images[imageIndex];
+    visual.innerHTML='<img src="'+src+'" alt="'+product.name+'">';
     const productImage=visual.querySelector("img");
     productImage.addEventListener("error",()=>{
       visual.textContent="제품 이미지를 준비 중입니다";
@@ -168,9 +168,9 @@
     },{once:true});
     visual.classList.remove("menu-detail__visual--empty");
     visual.setAttribute("aria-label",product.name+" 이미지 "+(imageIndex+1));
-    dots.innerHTML=product.images.map((_,i)=>'<button type="button" aria-label="이미지 '+(i+1)+' 보기" aria-current="'+(i===imageIndex?'true':'false')+'" data-index="'+i+'"></button>').("");
+    dots.innerHTML=product.images.map((_,i)=>'<button type="button" aria-label="이미지 '+(i+1)+' 보기" aria-current="'+(i===imageIndex?'true':'false')+'" data-index="'+i+'"></button>').join("");
     // 점 표시는 한 제품에 이미지가 여러 장일 때만 사용합니다.
-    =<=1;
+    dots.hidden=product.images.length<=1;
   }
   showImage(0);
 
@@ -190,10 +190,10 @@
 
   const related=order.filter(id=>id!==key).slice(0,3);
   $("related-products").innerHTML=related.map(id=>{
-     =[];
-     '<article class="menu-detail__related-card"><a href="menu-detail.html?item='+id+'"><div class="menu-detail__related-image"><img src="'+item.images[0]+'" alt="'+item.name+'" onerror="this.style.display=\'none\';this.parentElement.textContent=\'이미지 준비 중\'"></div><div class="menu-detail__related-copy"><p>'++'</p><h3>'++'</h3><span>'+(".")[0]+'</span></div></a></article>';
-  }).("");
-  =+" | 한스케이크";
+    const item=products[id];
+    return '<article class="menu-detail__related-card"><a href="menu-detail.html?item='+id+'"><div class="menu-detail__related-image"><img src="'+item.images[0]+'" alt="'+item.name+'" onerror="this.style.display=\'none\';this.parentElement.textContent=\'이미지 준비 중\'"></div><div class="menu-detail__related-copy"><p>'+item.category+'</p><h3>'+item.name+'</h3><span>'+item.description.split(".")[0]+'</span></div></a></article>';
+  }).join("");
+  document.title=product.name+" | HANS CAKE";
 })();
 </script>
 </body></html>
