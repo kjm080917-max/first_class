@@ -173,28 +173,3 @@
  .sp-card__side .sp-card__body p{font-size:11px}
  .sp-card__side .sp-card__arrow{width:30px;height:30px;flex-basis:30px;margin-top:8px;font-size:15px}
 }
-
-
-/* 주문 안내 영역 개선: 숫자 제거, 단계별 카드로 정리 */
-.sp-order{background:#f6f3f0;gap:0}
-.sp-order__photo{border-radius:0}
-.sp-order__content{width:min(600px,calc(100% - 96px));margin:76px auto}
-.sp-order__eyebrow{margin-bottom:15px}
-.sp-order h2{margin-bottom:34px}
-.sp-order ol{display:grid;gap:12px;border:0}
-.sp-order li{position:relative;display:block;padding:19px 22px 20px 25px;border:1px solid #e7ddd6;border-radius:12px;background:#fff;transition:border-color .2s,transform .2s}
-.sp-order li::before{position:absolute;top:22px;left:0;width:4px;height:25px;border-radius:0 4px 4px 0;background:var(--sp-orange);content:""}
-.sp-order li>div{padding:0}
-.sp-order li h3{margin:0 0 7px;font-size:17px;font-weight:800;letter-spacing:-.04em}
-.sp-order li p{margin:0;color:#817871;font-size:13px;line-height:1.65}
-.sp-order li:hover{border-color:#f0a18d;transform:translateX(3px)}
-.sp-order .sp-button{margin-top:27px}
-@media(max-width:600px){
- .sp-order__content{width:calc(100% - 40px);margin:48px auto}
- .sp-order h2{margin-bottom:25px}
- .sp-order ol{gap:9px}
- .sp-order li{padding:16px 17px 17px 21px;border-radius:10px}
- .sp-order li::before{top:18px;height:22px}
- .sp-order li h3{font-size:16px}
- .sp-order li p{font-size:12px}
-}
