@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="한스케이크의 다양한 케이크와 디저트 메뉴를 만나보세요.">
-  <title>MENU | HANS CAKE</title>
+  <title>메뉴</title>
   <link rel="stylesheet" href="../css/default.css">
   <link rel="stylesheet" href="../font/css/pretendardvariable.css">
   <link rel="stylesheet" href="../npm/swiper/swiper-bundle.min.css">
@@ -18,7 +18,7 @@
     <div class="site-header__bar"><div class="site-header__inner">
       <a class="site-header__logo" href="index.html"><img src="/first_class/hans/img/logo.png" alt="HANS 케이크 로고"></a>
       <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
-        <a class="is-current" href="menu.html">MENU</a><a href="store.html">STORE</a><a href="brand.html">HANS STORY</a><a href="event.html">EVENT</a><a href="special.html">SPECIAL</a>
+        <a class="is-current" href="menu.html">메뉴</a><a href="store.html">매장찾기</a><a href="brand.html">한스소개</a><a href="event.html">이벤트</a><a href="special.html">스페셜 케이크</a>
       </nav>
       <div class="site-header__links"><a href="store.html">매장찾기</a><a href="franchise.html">가맹문의</a></div>
       <button class="site-header__toggle" type="button" aria-label="메뉴 열기" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -37,7 +37,7 @@
   <div class="visual hero-sec" id="top">
   <img class="menu-hero-image" src="img/hero_05.png" alt="한스 케이크와 디저트">
   <div class="hero-copy">
-    <h1>HANS MENU</h1>
+    <h1>한스 메뉴</h1>
     <p>연말을 더 달콤하게, 정성을 담아 만든 케이크와 디저트</p>
   </div>
 </div>
@@ -54,47 +54,47 @@
   </div></section>
 </main>
 <script>
-(function(){
-  var xmas=[
-    {id:'xmas-fraisier',name:'X-mas 스트로베리 프레지에',en:'X-mas Strawberry Fraisier',img:'img/sp_cake02.png'},
-    {id:'xmas-ganache',name:'X-mas 사각가나슈 S',en:'X-mas Square Ganache S',img:'img/sp_cake03.png'},
-    {id:'xmas-strawberry',name:'X-mas 한스 딸기생크림 S',en:'X-mas HANS Strawberry Cream S',img:'img/sp_cake04.png'},
-    {id:'xmas-cheese-tart-mini',name:'X-mas 딸기 치즈 타르트 mini',en:'X-mas Strawberry Cheese Tart Mini',img:'img/sp_cake05.png'}
+((){
+   =[
+    {:',:' 스트로베리 프레지에',:'  ,:'/},
+    {:',:' 사각가나슈 ,:'   ,:'/},
+    {:',:' 한스 딸기생크림 ,:' 한스   ,:'/},
+    {:',:' 딸기 치즈 타르트 ,:'    ,:'/}
   ];
-  var products=[
-    {id:'almond-delight',cat:'dessert',label:'쿠키',name:'아몬드 딜라이트',desc:'고소한 아몬드가 어우러진 바삭한 쿠키',img:'img/img01.png'},
-    {id:'almond-chocolate',cat:'dessert',label:'초콜릿',name:'아몬드 쇼콜라',desc:'진한 초콜릿의 풍미를 담은 아몬드 초콜릿',img:'img/img02.png'},
-    {id:'carrot-cake',cat:'cake',label:'케이크',name:'당근케이크',desc:'당근의 은은한 풍미와 부드러운 크림이 어우러진 케이크',img:'img/img03.png'},
-    {id:'valrhona-mini',cat:'cake',label:'케이크',name:'발로나초코 mini',desc:'진한 발로나 초콜릿의 풍미를 담은 미니 케이크',img:'img/img04.png'},
-    {id:'strawberry',cat:'cake',label:'케이크',name:'딸기 생크림 케이크',desc:'부드러운 시트와 산뜻한 딸기가 어우러진 케이크',img:'img/img05.png'},
-    {id:'white-mango-cream',cat:'cake',label:'케이크',name:'화이트망고 생크림',desc:'화이트망고의 달콤하고 산뜻한 풍미를 담은 생크림 케이크',img:'img/img08.png'},
-    {id:'roll-cake',cat:'cake',label:'롤',name:'롤케이크',desc:'부드러운 시트와 크림이 어우러진 롤 케이크',img:'img/img_09.png'}
+   =[
+    {:',:',:'쿠키',:'아몬드 딜라이트',:'고소한 아몬드가 어우러진 바삭한 쿠키',:'/},
+    {:',:',:'초콜릿',:'아몬드 쇼콜라',:'진한 초콜릿의 풍미를 담은 아몬드 초콜릿',:'/},
+    {:',:',:'케이크',:'당근케이크',:'당근의 은은한 풍미와 부드러운 크림이 어우러진 케이크',:'/},
+    {:',:',:'케이크',:'발로나초코 ,:'진한 발로나 초콜릿의 풍미를 담은 미니 케이크',:'/},
+    {:',:',:'케이크',:'딸기 생크림 케이크',:'부드러운 시트와 산뜻한 딸기가 어우러진 케이크',:'/},
+    {:',:',:'케이크',:'화이트망고 생크림',:'화이트망고의 달콤하고 산뜻한 풍미를 담은 생크림 케이크',:'/},
+    {:',:',:'롤',:'롤케이크',:'부드러운 시트와 크림이 어우러진 롤 케이크',:'/}
   ];
-  var $=function(id){return document.getElementById(id);};
-  var makeImg=function(src){return '<img src="'+src+'" alt="" onerror="this.remove()">';};
-  var detail=function(id){return 'menu-detail.html?item='+id;};
-  $('mnXmasGrid').innerHTML=xmas.map(function(p){return '<a class="mn-xmas__card" href="'+detail(p.id)+'"><div class="mn-xmas__image">'+makeImg(p.img)+'<span class="mn-xmas__badge">NEW</span></div><div class="mn-xmas__copy"><small>시즌</small><h3>'+p.name+'</h3><p>'+p.en+'</p></div></a>';}).join('');
-  var categories=[['all','전체'],['cake','케이크'],['dessert','디저트'],['gift','선물세트']];
-  $('mnTabs').innerHTML=categories.map(function(c,i){return '<button type="button" class="mn-tab'+(i===0?' is-active':'')+'" data-category="'+c[0]+'">'+c[1]+'</button>';}).join('');
-  var expanded=false,active='all';
-  function renderProducts(){
-    var shown=active==='all'?(expanded?products:products.slice(0,3)):products.filter(function(p){return p.cat===active;});
-    $('mnProductGrid').innerHTML=shown.map(function(p){return '<a class="mn-product" href="'+detail(p.id)+'" data-category="'+p.cat+'"><div class="mn-product__image">'+makeImg(p.img)+'</div><div class="mn-product__copy"><small>'+p.label+'</small><h3>'+p.name+'</h3><p>'+p.desc+'</p></div></a>';}).join('');
-    $('mnMore').hidden=active!=='all'||products.length<=3;
+   $=(){ ();};
+   =(){ '<img src="'+src+'" alt="" onerror="this.remove()">';};
+   =(){ '?='+;};
+  $(').=((){ '<a class="mn-xmas__card" href="'+detail(p.id)+'"><div class="mn-xmas__image">'+()+'<span class="mn-xmas__badge"></span></div><div class="mn-xmas__copy"><small>시즌</small><h3>'++'</h3><p>'++'</p></div></a>';}).('');
+   =[[','전체'],[','케이크'],[','디저트'],[','선물세트']];
+  $(').=((,){ '<button type="button" class="mn-tab'+(i===0?' is-active':'')+'" data-category="'+c[0]+'">'+[1]+'</button>';}).('');
+   =,=';
+   (){
+     ===='?(?:(0,3)):((){ ===;});
+    $(').=((){ '<a class="mn-product" href="'+detail(p.id)+'" data-category="'+p.cat+'"><div class="mn-product__image">'+()+'</div><div class="mn-product__copy"><small>'++'</small><h3>'++'</h3><p>'++'</p></div></a>';}).('');
+    $(').=!=='||<=3;
     $('mnMore').innerHTML=expanded?'메뉴 접기 <span>－</span>':'메뉴 더보기 <span>＋</span>';
   }
-  $('mnTabs').addEventListener('click',function(e){
-    var button=e.target.closest('[data-category]');if(!button)return;
-    active=button.dataset.category;expanded=false;
-    document.querySelectorAll('.mn-tab').forEach(function(b){b.classList.toggle('is-active',b===button);});
-    renderProducts();
+  $(').(',(){
+     =('[]');(!);
+    =;=;
+    ('.).((){(',===);});
+    ();
   });
-  $('mnMore').addEventListener('click',function(){expanded=!expanded;renderProducts();});
-  renderProducts();
+  $(').(',(){=!;();});
+  ();
 })();
 </script>
 
-  <footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__company"><a class="site-footer__logo" href="index.html" aria-label="HANS 홈"><img src="img/footer.png" alt="HANS CAKE"></a><div class="site-footer__info"><p>케이크로 전하는 특별한 순간, HANS</p><p>제품 및 매장 정보는 한스케이크 공식 홈페이지에서 확인하실 수 있습니다.</p><p>HANS CAKE&nbsp; | &nbsp;브랜드 및 매장 안내</p><p class="site-footer__copyright">© HANS CAKE. All rights reserved.</p></div></div><nav class="site-footer__nav" aria-label="푸터 메뉴"><a class="is-current" href="menu.html">Menu</a><a href="store.html">Store</a><a href="brand.html">Hans Story</a><a href="event.html">Event</a><a href="special.html">Special</a><a class="site-footer__privacy" href="#">개인정보처리방침</a></nav></div></footer>
+  <footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__company"><a class="site-footer__logo" href="index.html" aria-label="HANS 홈"><img src="img/footer.png" alt="HANS CAKE"></a><div class="site-footer__info"><p>케이크로 전하는 특별한 순간, 한스</p><p>제품 및 매장 정보는 한스케이크 공식 홈페이지에서 확인하실 수 있습니다.</p><p>한스케이크&; | &;브랜드 및 매장 안내</p><p class="site-footer__copyright">© 한스케이크.   </p></div></div><nav class="site-footer__nav" aria-label="푸터 메뉴"><a class="is-current" href="menu.html"></a><a href="store.html"></a><a href="brand.html"> </a><a href="event.html"></a><a href="special.html"></a><a class="site-footer__privacy" href="#">개인정보처리방침</a></nav></div></footer>
 </div>
 <button class="to-top" type="button" aria-label="맨 위로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="js/menu.js"></script>
