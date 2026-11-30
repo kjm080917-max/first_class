@@ -1461,3 +1461,15 @@ html {
         transform: none;
     }
 }
+
+/* 메인 메뉴 카드 전체를 상세 페이지 링크로 사용 */
+.hans-menu__card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+.hans-menu__card:focus-visible {
+    outline: 2px solid var(--color-brand-orange);
+    outline-offset: 6px;
+}
