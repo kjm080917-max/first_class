@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="한스케이크 메뉴 상세정보">
-<title>MENU DETAIL | HANS CAKE</title>
+<title>메뉴 상세</title>
 <link rel="stylesheet" href="../css/default.css">
 <link rel="stylesheet" href="../font/css/pretendardvariable.css">
 <link rel="stylesheet" href="css/main.css">
@@ -15,7 +15,7 @@
 <header class="site-header">
 <div class="site-header__bar"><div class="site-header__inner">
 <a class="site-header__logo" href="index.html"><img src="https://www.figma.com/api/mcp/asset/123ed5bd-4a5d-4226-aabf-0924cd3f1df3.png" alt="HANS 케이크 로고"></a>
-<nav class="site-nav" id="site-nav" aria-label="주요 메뉴"><a href="menu.html">MENU</a><a href="store.html">STORE</a><a href="brand.html">HANS STORY</a><span class="site-nav__label">EVENT</span><a href="special.html">SPECIAL</a></nav>
+<nav class="site-nav" id="site-nav" aria-label="주요 메뉴"><a href="menu.html">메뉴</a><a href="store.html">매장찾기</a><a href="brand.html">한스소개</a><span class="site-nav__label">이벤트</span><a href="special.html">스페셜 케이크</a></nav>
 <div class="site-header__links"><a href="store.html">매장찾기</a><a href="franchise.html">가맹문의</a></div>
 <button class="site-header__toggle" type="button" aria-label="메뉴 열기" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></div></header>
@@ -54,7 +54,7 @@
   <div class="menu-detail__related-grid" id="related-products"></div>
 </section>
 </main>
-<footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__company"><a class="site-footer__logo" href="index.html" aria-label="HANS 홈"><img src="img/footer.png" alt="HANS CAKE"></a><div class="site-footer__info"><p>케이크로 전하는 특별한 순간, HANS</p><p>제품 및 매장 정보는 한스케이크 공식 홈페이지에서 확인하실 수 있습니다.</p><p>HANS CAKE&nbsp; | &nbsp;브랜드 및 매장 안내</p><p class="site-footer__copyright">Copyright 2011 HANS CAKE. All Rights Reserved.</p></div></div></div></footer>
+<footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__company"><a class="site-footer__logo" href="index.html" aria-label="HANS 홈"><img src="img/footer.png" alt="HANS CAKE"></a><div class="site-footer__info"><p>케이크로 전하는 특별한 순간, 한스</p><p>제품 및 매장 정보는 한스케이크 공식 홈페이지에서 확인하실 수 있습니다.</p><p>한스케이크&; | &;브랜드 및 매장 안내</p><p class="site-footer__copyright"> 2011 한스케이크.   </p></div></div></div></footer>
 </div>
 <script src="js/main.js"></script>
 <script>
@@ -151,16 +151,16 @@
   $("detail-title").textContent=product.name;
   $("detail-english").textContent=product.english;
   $("detail-description").textContent=product.description;
-  $("detail-recommendations").innerHTML=product.recommend.map(line=>"<li>"+line+"</li>").join("");
+  $("detail-recommendations").innerHTML=product.recommend.map(line=>"<li>"++"</li>").join("");
   const facts=[["사이즈",product.size],["가격",product.price],["보관 방법",product.storage],["소비 기한",product.expiry],["예약 안내",product.booking],["원재료·알레르기 정보",product.allergy]];
-  $("detail-facts").innerHTML=facts.map(([label,value])=>"<div><dt>"+label+"</dt><dd>"+value+"</dd></div>").join("");
+  $("detail-facts").innerHTML=facts.map(([label,value])=>"<div><dt>"++"</dt><dd>"++"</dd></div>").("");
 
-  const visual=$("detail-image"), dots=$("detail-dots");
-  let imageIndex=0;
-  function showImage(index){
-    imageIndex=(index+product.images.length)%product.images.length;
-    const src=product.images[imageIndex];
-    visual.innerHTML='<img src="'+src+'" alt="'+product.name+'">';
+   =$(""), =$("");
+   =0;
+   (){
+    =(+)%;
+     =[];
+    ='<img src="'+src+'" alt="'+product.name+'">';
     const productImage=visual.querySelector("img");
     productImage.addEventListener("error",()=>{
       visual.textContent="제품 이미지를 준비 중입니다";
@@ -168,9 +168,9 @@
     },{once:true});
     visual.classList.remove("menu-detail__visual--empty");
     visual.setAttribute("aria-label",product.name+" 이미지 "+(imageIndex+1));
-    dots.innerHTML=product.images.map((_,i)=>'<button type="button" aria-label="이미지 '+(i+1)+' 보기" aria-current="'+(i===imageIndex?'true':'false')+'" data-index="'+i+'"></button>').join("");
+    dots.innerHTML=product.images.map((_,i)=>'<button type="button" aria-label="이미지 '+(i+1)+' 보기" aria-current="'+(i===imageIndex?'true':'false')+'" data-index="'+i+'"></button>').("");
     // 점 표시는 한 제품에 이미지가 여러 장일 때만 사용합니다.
-    dots.hidden=product.images.length<=1;
+    =<=1;
   }
   showImage(0);
 
@@ -190,10 +190,10 @@
 
   const related=order.filter(id=>id!==key).slice(0,3);
   $("related-products").innerHTML=related.map(id=>{
-    const item=products[id];
-    return '<article class="menu-detail__related-card"><a href="menu-detail.html?item='+id+'"><div class="menu-detail__related-image"><img src="'+item.images[0]+'" alt="'+item.name+'" onerror="this.style.display=\'none\';this.parentElement.textContent=\'이미지 준비 중\'"></div><div class="menu-detail__related-copy"><p>'+item.category+'</p><h3>'+item.name+'</h3><span>'+item.description.split(".")[0]+'</span></div></a></article>';
-  }).join("");
-  document.title=product.name+" | HANS CAKE";
+     =[];
+     '<article class="menu-detail__related-card"><a href="menu-detail.html?item='+id+'"><div class="menu-detail__related-image"><img src="'+item.images[0]+'" alt="'+item.name+'" onerror="this.style.display=\'none\';this.parentElement.textContent=\'이미지 준비 중\'"></div><div class="menu-detail__related-copy"><p>'++'</p><h3>'++'</h3><span>'+(".")[0]+'</span></div></a></article>';
+  }).("");
+  =+" | 한스케이크";
 })();
 </script>
 </body></html>
