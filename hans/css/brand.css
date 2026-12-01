@@ -783,3 +783,51 @@
   .brand-intro__panel--3{background-position:66.666% 0}
   .brand-intro__panel--4{background-position:100% 0}
 }
+
+
+/* 요청한 3가지 항목만 보정: 이미지 경로, 카피, 단일 브라운 띠 */
+.brand-intro__panel{
+  background-image:url("/first_class/hans/img/store.png") !important;
+}
+.brand-intro__lead{
+  width:max-content;
+  max-width:none;
+  white-space:nowrap;
+  word-break:normal;
+  overflow:visible;
+  font-size:clamp(13px,2vw,27px);
+}
+.brand-intro__emphasis{
+  text-emphasis-style:filled dot;
+  text-emphasis-position:over;
+  -webkit-text-emphasis-style:filled dot;
+  -webkit-text-emphasis-position:over;
+}
+.brand-intro__emphasis:before{content:none}
+.brand-intro__emphasis--orange:before{content:none}
+.brand-intro__mont{
+  color:#e58a16;
+  font-weight:750;
+  text-emphasis:none;
+}
+.brand-intro__gallery:before{
+  top:406px;
+  bottom:-100px;
+  background:#2b1d16;
+}
+.brand-intro__caption{
+  position:relative;
+  z-index:3;
+  margin:0 auto;
+  padding:22px 16px 56px;
+  color:#e58a16;
+  background:transparent;
+  text-align:center;
+  font-size:11px;
+  letter-spacing:.18em;
+}
+@media(max-width:600px){
+  .brand-intro__lead{
+    font-size:clamp(11px,3.2vw,18px);
+  }
+}
