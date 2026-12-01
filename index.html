@@ -87,20 +87,41 @@ section,footer{width:100%;}
   margin-top:clamp(20px,3.7vw,44px);
   padding-bottom:clamp(20px,3.5vw,42px);
 }
+
+/* PROFILE 사진 + 뒤 도형 */
+.portrait-wrap{
+  display:flex;
+  justify-content:center;      /* 왼쪽에 붙이려면 flex-start */
+  padding:6% 0 0;              /* 위로 튀어나온 도형이 제목과 안 겹치게 */
+}
 .portrait{
-  width:53%;
-  aspect-ratio:549/481;
-  overflow:hidden;
-  background:#eaeaea;
+  position:relative;
+  width:44%;
+  aspect-ratio:185/238;        /* 피그마 세로 비율 */
 }
 .portrait img{
+  position:relative;
+  z-index:2;
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:center;
+  object-position:center top;
+  border-radius:13% / 10%;
+  box-shadow:0 6px 16px rgba(0,0,0,.18);
 }
+.shape{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:13% / 10%;
+  z-index:1;
+}
+.shape--lavender{left:-11%; top:8%;  background:rgba(228,222,255,.65)}
+.shape--yellow  {left:6%;   top:-4%; background:rgba(248,255,205,.85)}
+.shape--pink    {left:23%;  top:-9%; background:rgba(255,224,224,.6)}
+
 .education{
-  margin-top:clamp(28px,5.5vw,66px);
+  margin-top:clamp(40px,6.5vw,78px);
 }
 .signature{
   margin:0 0 clamp(10px,1.6vw,20px);
@@ -177,7 +198,7 @@ section,footer{width:100%;}
 .work-project--hans{align-self:flex-start;margin-top:4.5%}
 .work-project--atrix{align-self:flex-end;margin-top:2.4%}
 .work-image{
-  position:relative; /* ← 호버 오버레이용 */
+  position:relative; /* 호버 오버레이용 */
   display:block;
   width:100%;
   max-width:789px;
@@ -287,7 +308,8 @@ section,footer{width:100%;}
 
   /* ABOUT ME 모바일 */
   .about-grid{grid-template-columns:1fr;row-gap:28px}
-  .portrait{width:60%}
+  .portrait{width:55%}
+  .portrait-wrap{padding-top:10%}
   .education,.licenses{margin-top:0;font-size:12px}
   .education h3,.licenses h3{font-size:15px}
   .education p,.licenses p{white-space:normal}
@@ -320,7 +342,14 @@ section,footer{width:100%;}
 
     <div class="about-grid">
       <div class="about-left">
-        <div class="portrait"><img src="img/in.jpg" alt="김정민 프로필 사진"></div>
+        <div class="portrait-wrap">
+          <div class="portrait">
+            <i class="shape shape--lavender"></i>
+            <i class="shape shape--yellow"></i>
+            <i class="shape shape--pink"></i>
+            <img src="img/profile.png" alt="김정민 증명사진">
+          </div>
+        </div>
         <div class="education">
           <h3>EDUCATION</h3>
           <p><span class="date">2026.08 - 2026.12</span> - AI 활용 웹디자인·웹퍼블리셔 UI/UX 디자인 수료 - 하이미디어아카데미</p>
