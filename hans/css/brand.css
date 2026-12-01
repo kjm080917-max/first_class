@@ -613,3 +613,165 @@
   .brand-page .brand-intro__panel--center{height:100%}
   .brand-page .brand-intro__panel img{object-fit:cover}
 }
+
+
+/* BRAND STORY - 단일 매장 사진 4분할 레이아웃 */
+.brand-intro{
+  position:relative;
+  width:100%;
+  margin:0;
+  padding:clamp(48px,6vw,72px) 20px 0;
+  overflow:hidden;
+  text-align:center;
+  background:#fff;
+}
+.brand-intro__heading{position:relative;z-index:1}
+.brand-intro__ornament{
+  display:block;
+  margin:0 0 7px;
+  color:#d9a85e;
+  font-family:Georgia,serif;
+  font-size:34px;
+  line-height:.85;
+}
+.brand-intro__eyebrow{
+  margin:0;
+  color:#302922;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(24px,2.3vw,31px);
+  font-weight:500;
+  letter-spacing:.025em;
+}
+.brand-intro__heading h2{
+  margin:8px 0 0;
+  color:#d98a43;
+  font-size:13px;
+  font-weight:650;
+}
+.brand-intro__divider{
+  width:min(900px,100%);
+  height:1px;
+  margin:clamp(28px,3.4vw,42px) auto 30px;
+  background:#e8e4df;
+}
+.brand-intro__lead{
+  margin:0 auto;
+  color:#65564d;
+  font-size:clamp(20px,2vw,27px);
+  font-weight:400;
+  line-height:1.55;
+  letter-spacing:-.045em;
+  word-break:keep-all;
+}
+.brand-intro__emphasis{
+  position:relative;
+  display:inline-block;
+  color:#49382e;
+  font-weight:750;
+}
+.brand-intro__emphasis:before{
+  position:absolute;
+  top:-.23em;
+  left:50%;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#49382e;
+  content:"";
+  transform:translateX(-50%);
+  box-shadow:10px 0 0 #49382e;
+}
+.brand-intro__emphasis--orange{color:#e58a16}
+.brand-intro__emphasis--orange:before{
+  background:#e58a16;
+  box-shadow:10px 0 0 #e58a16;
+}
+.brand-intro__stem{
+  display:block;
+  width:1px;
+  height:66px;
+  margin:26px auto 0;
+  background:#d9a85e;
+}
+.brand-intro__gallery{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  width:min(900px,100%);
+  height:590px;
+  margin:0 auto;
+  padding:0;
+  isolation:isolate;
+}
+.brand-intro__gallery:before{
+  position:absolute;
+  z-index:-1;
+  top:406px;
+  right:calc((100vw - 100%)/-2);
+  bottom:0;
+  left:calc((100vw - 100%)/-2);
+  background:#2b1d16;
+  content:"";
+}
+.brand-intro__panel{
+  flex:0 0 217px;
+  width:217px;
+  height:506px;
+  background-image:url("../img/store.png");
+  background-repeat:no-repeat;
+  background-size:900px 506px;
+}
+.brand-intro__panel--1{background-position:0 0;top:0}
+.brand-intro__panel--2{background-position:-227px 0;position:relative;top:76px}
+.brand-intro__panel--3{background-position:-454px 0;position:relative;top:32px}
+.brand-intro__panel--4{background-position:-681px 0;top:0}
+.brand-intro__caption{
+  position:relative;
+  z-index:3;
+  margin:0 auto;
+  padding:22px 16px 56px;
+  color:#d9a85e;
+  background:#2b1d16;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:11px;
+  letter-spacing:.15em;
+}
+.brand-intro__caption span{display:inline-block}
+@media(max-width:940px){
+  .brand-intro__gallery{
+    width:min(100%,900px);
+    gap:clamp(3px,1.1vw,10px);
+    height:calc((100vw - 60px) * .5622 + 100px);
+  }
+  .brand-intro__panel{
+    flex:1 1 0;
+    width:calc((100% - 30px)/4);
+    height:auto;
+    aspect-ratio:217 / 506;
+    background-size:100% 100%;
+  }
+  .brand-intro__panel--1{background-position:0 0}
+  .brand-intro__panel--2{top:15.02%}
+  .brand-intro__panel--3{top:6.32%}
+  .brand-intro__panel--4{background-position:100% 0}
+  .brand-intro__panel--2{background-position:33.333% 0}
+  .brand-intro__panel--3{background-position:66.666% 0}
+  .brand-intro__gallery:before{top:80%; }
+}
+@media(max-width:600px){
+  .brand-intro{padding:42px 12px 0}
+  .brand-intro__divider{margin:24px auto}
+  .brand-intro__lead{max-width:440px;font-size:18px}
+  .brand-intro__stem{height:42px;margin-top:20px}
+  .brand-intro__gallery{
+    width:100%;
+    gap:3px;
+    height:calc((100vw - 36px) * .58 + 72px);
+  }
+  .brand-intro__panel{min-width:0}
+  .brand-intro__gallery:before{top:80%}
+  .brand-intro__caption{padding:18px 12px 38px}
+}
