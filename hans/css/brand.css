@@ -775,3 +775,11 @@
   .brand-intro__gallery:before{top:80%}
   .brand-intro__caption{padding:18px 12px 38px}
 }
+
+@media(max-width:940px){
+  .brand-intro__panel{background-size:400% 100%}
+  .brand-intro__panel--1{background-position:0 0}
+  .brand-intro__panel--2{background-position:33.333% 0}
+  .brand-intro__panel--3{background-position:66.666% 0}
+  .brand-intro__panel--4{background-position:100% 0}
+}
