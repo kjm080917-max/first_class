@@ -40,11 +40,11 @@ section,footer{
 .ai > *{
   translate: max(0px, calc((100vw - 1150px) / 2)) 0;
 }
-.contact h2{
-  transform:translateX(calc(-50% + max(0px, (100vw - 1150px) / 2)));
-}
+.contact h2,
 .contact a{
-  transform:translateX(calc(-50% + max(0px, (100vw - 1150px) / 2)));
+  left:50%;
+  transform:translateX(-50%);
+  text-align:center;
 }
 @media(max-width:1150px){
   section,footer{width:1150px;left:0;margin-left:0}
