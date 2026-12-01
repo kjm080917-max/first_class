@@ -25,7 +25,11 @@ body {
   width: 100%;
   margin: 0;
   color: var(--ink);
-  background: transparent;
+  background:
+    radial-gradient(ellipse at 12% 13%, rgba(199, 238, 157, .68) 0, rgba(199, 238, 157, 0) 25%),
+    radial-gradient(ellipse at 77% 44%, rgba(255, 197, 129, .62) 0, rgba(255, 197, 129, 0) 29%),
+    radial-gradient(ellipse at 58% 5%, rgba(255, 237, 204, .72) 0, rgba(255, 237, 204, 0) 31%),
+    linear-gradient(115deg, #f8f9ee 0%, #fffdf8 52%, #fff7ed 100%);
   background-size: 100% 646.875px;
   background-repeat: no-repeat;
   font-family: "Pretendard Variable", Pretendard, Arial, sans-serif;
@@ -55,11 +59,7 @@ img {
   height: 646.875px;
   overflow: hidden;
   isolation: isolate;
-  background:
-    radial-gradient(ellipse at 12% 13%, rgba(199, 238, 157, .68) 0, rgba(199, 238, 157, 0) 25%),
-    radial-gradient(ellipse at 77% 44%, rgba(255, 197, 129, .62) 0, rgba(255, 197, 129, 0) 29%),
-    radial-gradient(ellipse at 58% 5%, rgba(255, 237, 204, .72) 0, rgba(255, 237, 204, 0) 31%),
-    linear-gradient(115deg, #f8f9ee 0%, #fffdf8 52%, #fff7ed 100%);
+  background: transparent;
 }
 
 body::before,
