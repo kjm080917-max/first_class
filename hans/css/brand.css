@@ -984,3 +984,9 @@
 .brand-page .brand-intro__heading h2{
   color:var(--color-brand-orange,#ff552e) !important;
 }
+
+
+/* 브랜드 스토리 '특별한 순간' 브랜드 오렌지 적용 */
+.brand-intro .brand-intro__emphasis--orange{
+  color:var(--color-brand-orange,#ff552e) !important;
+}
