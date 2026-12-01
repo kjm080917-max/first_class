@@ -42,29 +42,80 @@ section,footer{
   section,footer{width:1150px;left:0;margin-left:0}
   .hero > :not(.hero-bg),
   .about > *,
-  .work > *,
   .skills > *,
   .ai > *{translate:0 0}
   .contact h2,.contact a{transform:translateX(-50%)}
 }
 
-/* WORK: Figma 프레임 기준 단일 레이아웃 */
-.work{height:1485px}
-.work h2{left:70px;top:68px}
-.work-link{position:absolute;display:block;z-index:2}
-.work-link--hans{left:70px;top:157px;width:746px;height:439px}
-.work-link--atrix{left:275px;top:688px;width:746px;height:439px}
-.work-card{position:relative;left:auto;top:auto;width:100%;height:100%;margin:0;overflow:hidden;background:transparent;border:0;border-radius:0;box-shadow:none}
-.work-art{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-.work .caption{position:absolute;font-size:12px;line-height:14px;color:#6d6d6d}
-.work .caption h3{font-size:22px;line-height:26px;font-weight:700;color:#3a3a3a;margin-bottom:5px;white-space:nowrap}
-.work .caption.first{left:70px;top:629px}
-.work .caption.second{right:70px;top:1155px;text-align:right}
+/* WORK: Figma 프레임(1150 × 1485) 기준 단일 좌표계 */
+.work{
+  height:1485px;
+  background:linear-gradient(white 0%,#fefdf9 62.981%,#fdfaf3 96.154%);
+}
+.work h2{
+  left:74px;
+  top:72px;
+}
+.work-link{
+  position:absolute;
+  display:block;
+  z-index:2;
+  width:789px;
+  height:463px;
+}
+.work-link--hans{
+  left:74px;
+  top:167px;
+}
+.work-link--atrix{
+  left:292px;
+  top:662px;
+}
+.work-card{
+  position:relative;
+  width:100%;
+  height:100%;
+  margin:0;
+  overflow:hidden;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+.work-art{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+.work .caption{
+  position:absolute;
+  font-size:12px;
+  line-height:14px;
+  color:#6d6d6d;
+}
+.work .caption h3{
+  margin:0 0 5px;
+  color:#3a3a3a;
+  font-size:22px;
+  line-height:26px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.work .caption.first{
+  left:74px;
+  top:662px;
+}
+.work .caption.second{
+  right:69px;
+  top:1151px;
+  text-align:right;
+}
 .work-link:hover .work-art{opacity:.94}
-.work-link:focus-visible{outline:3px solid #454545;outline-offset:6px}
-@media(max-width:600px){
-  .work-link--hans{left:70px}
-  .work-link--atrix{left:275px}
+.work-link:focus-visible{
+  outline:3px solid #454545;
+  outline-offset:6px;
 }
 
 </style>
