@@ -324,7 +324,35 @@ section,footer{width:100%;}
 .caption.second{text-align:right}
 .work-image:hover{box-shadow:0 4px 20px rgba(0,0,0,.13)}
 .work a:focus-visible{outline:2px solid #454545;outline-offset:4px}
+/* WORK 인트로 모션 (스크롤 시 등장) */
+.js .work .section-title,
+.js .work-image,
+.js .work-project .caption{
+  opacity:0;
+  transition:opacity .9s ease, transform .9s cubic-bezier(.22,.7,.2,1);
+  will-change:opacity,transform;
+}
+.js .work .section-title{transform:translateY(20px)}
+.js .work-project--hans .work-image{transform:translate(-40px,50px)}
+.js .work-project--atrix .work-image{transform:translate(40px,50px)}
+.js .work-project .caption{transform:translateY(20px);transition-delay:.25s}
 
+.js .work .section-title.is-visible,
+.js .work-image.is-visible,
+.js .work-project .caption.is-visible{
+  opacity:1;
+  transform:none;
+}
+
+@media(prefers-reduced-motion:reduce){
+  .js .work .section-title,
+  .js .work-image,
+  .js .work-project .caption{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+}
 /* WORK 카드 호버 오버레이 */
 .work-hover{
   --mx:50%; --my:50%;
@@ -646,6 +674,25 @@ document.querySelectorAll('.work-image').forEach(function(card){
     if(!raf) raf = requestAnimationFrame(tick);
   });
 });
+   /* WORK: 스크롤하면 요소가 순서대로 등장 */
+(function(){
+  var targets = document.querySelectorAll(
+    '.work .section-title, .work-image, .work-project .caption'
+  );
+  if(!('IntersectionObserver' in window)){
+    targets.forEach(function(el){ el.classList.add('is-visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold:0.2, rootMargin:'0px 0px -8% 0px' });
+  targets.forEach(function(el){ io.observe(el); });
+})();
 </script>
 </body>
 </html>
