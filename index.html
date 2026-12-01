@@ -666,18 +666,25 @@ section,footer{width:100%;}
 }
 .ai-hint{font-size:clamp(11px,1.1vw,13px);color:#999}
 
-/* 뒷면 */
+/* 뒷면 : 카드별 그라데이션 */
+.ai-card{--tint:#f4fbd3}                       /* 01 연두 */
+.ai-card:nth-child(2){--tint:#fff3c9}          /* 02 노랑 */
+.ai-card:nth-child(3){--tint:#ffe3c9}          /* 03 주황 */
+
 .ai-back{
   justify-content:center;
   gap:clamp(12px,1.6vw,20px);
-  background:#3a3a3a;
-  color:#fff;
+  color:#3a3a3a;
+  background:
+    radial-gradient(circle at 85% 10%, var(--glow) 0%, transparent 75%),
+    radial-gradient(circle at 10% 100%, var(--glow) 0%, transparent 60%),
+    var(--tint);
   transform:rotateY(180deg);
 }
 .ai-back-label{
   font-size:clamp(13px,1.3vw,15px);
   font-weight:700;
-  color:rgba(255,255,255,.55);
+  color:rgba(58,58,58,.6);
   letter-spacing:.02em;
 }
 .ai-desc{
@@ -687,6 +694,11 @@ section,footer{width:100%;}
   word-break:keep-all;
 }
 
+/* PC: 마우스 올리면 뒤집힘 */
+@media(hover:hover){
+  .ai-card:hover .ai-inner-card,
+  .ai-card:focus-visible .ai-inner-card{transform:rotateY(180deg)}
+}
 /* 인트로 모션 */
 .js .ai-card{opacity:0}
 .js .ai-card.is-visible{
@@ -927,70 +939,54 @@ section,footer{width:100%;}
 <section class="ai" aria-labelledby="ai-title" data-node-id="64:139">
   <div class="section-inner ai-inner">
     <h2 class="section-title" id="ai-title">AI 활용 능력</h2>
-   <div class="ai-cards">
-  <button type="button" class="ai-card" style="--i:0" aria-pressed="false">
-    <span class="ai-inner-card">
-      <span class="ai-face ai-front">
-        <span class="ai-num">01</span>
-        <span class="ai-bottom">
-          <span class="ai-label">코드 점검</span>
-          <span class="ai-hint">눌러서 보기 ↻</span>
+    <div class="ai-cards">
+      <button type="button" class="ai-card" style="--i:0" aria-pressed="false">
+        <span class="ai-inner-card">
+          <span class="ai-face ai-front">
+            <span class="ai-num">01</span>
+            <span class="ai-bottom">
+              <span class="ai-label">코드 점검</span>
+              <span class="ai-hint">눌러서 보기 ↻</span>
+            </span>
+          </span>
+          <span class="ai-face ai-back">
+            <span class="ai-back-label">코드 점검</span>
+            <span class="ai-desc">AI가 짠 코드를 그대로 쓰지 않고 오류와 중복을 찾아 직접 다듬기</span>
+          </span>
         </span>
-      </span>
-      <span class="ai-face ai-back">
-        <span class="ai-back-label">코드 점검</span>
-        <span class="ai-desc">AI가 짠 코드를 그대로 쓰지 않고 오류와 중복을 찾아 직접 다듬기</span>
-      </span>
-    </span>
-  </button>
+      </button>
 
-  <button type="button" class="ai-card" style="--i:1" aria-pressed="false">
-    <span class="ai-inner-card">
-      <span class="ai-face ai-front">
-        <span class="ai-num">02</span>
-        <span class="ai-bottom">
-          <span class="ai-label">막힘 해소</span>
-          <span class="ai-hint">눌러서 보기 ↻</span>
+      <button type="button" class="ai-card" style="--i:1" aria-pressed="false">
+        <span class="ai-inner-card">
+          <span class="ai-face ai-front">
+            <span class="ai-num">02</span>
+            <span class="ai-bottom">
+              <span class="ai-label">막힘 해소</span>
+              <span class="ai-hint">눌러서 보기 ↻</span>
+            </span>
+          </span>
+          <span class="ai-face ai-back">
+            <span class="ai-back-label">막힘 해소</span>
+            <span class="ai-desc">에러 메시지와 상황을 정리해 여러 해결 방법을 비교해 선택</span>
+          </span>
         </span>
-      </span>
-      <span class="ai-face ai-back">
-        <span class="ai-back-label">막힘 해소</span>
-        <span class="ai-desc">에러 메시지와 상황을 정리해 여러 해결 방법을 비교해 선택</span>
-      </span>
-    </span>
-  </button>
+      </button>
 
-  <button type="button" class="ai-card" style="--i:2" aria-pressed="false">
-    <span class="ai-inner-card">
-      <span class="ai-face ai-front">
-        <span class="ai-num">03</span>
-        <span class="ai-bottom">
-          <span class="ai-label">개념 학습</span>
-          <span class="ai-hint">눌러서 보기 ↻</span>
+      <button type="button" class="ai-card" style="--i:2" aria-pressed="false">
+        <span class="ai-inner-card">
+          <span class="ai-face ai-front">
+            <span class="ai-num">03</span>
+            <span class="ai-bottom">
+              <span class="ai-label">개념 학습</span>
+              <span class="ai-hint">눌러서 보기 ↻</span>
+            </span>
+          </span>
+          <span class="ai-face ai-back">
+            <span class="ai-back-label">개념 학습</span>
+            <span class="ai-desc">코드 다듬기 / 디버깅 / 새 문법 익히기</span>
+          </span>
         </span>
-      </span>
-      <span class="ai-face ai-back">
-        <span class="ai-back-label">개념 학습</span>
-        <span class="ai-desc">코드 다듬기 / 디버깅 / 새 문법 익히기</span>
-      </span>
-    </span>
-  </button>
-</div>
-      </article>
-      <article class="ai-card" style="--i:1">
-        <span class="ai-num">2</span>
-        <div class="ai-body">
-          <h3 class="ai-label">막힘 해소</h3>
-          <p class="ai-desc">에러 메시지와 상황을 정리해 여러 해결 방법을 비교해 선택</p>
-        </div>
-      </article>
-      <article class="ai-card" style="--i:2">
-        <span class="ai-num">3</span>
-        <div class="ai-body">
-          <h3 class="ai-label">개념 학습</h3>
-          <p class="ai-desc">코드 다듬기 / 디버깅 / 새 문법 익히기</p>
-        </div>
-      </article>
+      </button>
     </div>
   </div>
 </section>
@@ -1098,12 +1094,15 @@ document.querySelectorAll('.work-image').forEach(function(card){
   var cards = document.querySelectorAll('.ai-card');
   if(!wrap) return;
 
-  cards.forEach(function(card){
-    card.addEventListener('click', function(){
-      var on = card.classList.toggle('is-flipped');
-      card.setAttribute('aria-pressed', on);
-    });
+ var canHover = window.matchMedia('(hover:hover)').matches;
+
+cards.forEach(function(card){
+  card.addEventListener('click', function(){
+    if(canHover) return;   // PC는 호버로 뒤집히니까 클릭은 무시
+    var on = card.classList.toggle('is-flipped');
+    card.setAttribute('aria-pressed', on);
   });
+});
 
   function show(){ cards.forEach(function(c){ c.classList.add('is-visible'); }); }
   if(!('IntersectionObserver' in window)){ show(); return; }
