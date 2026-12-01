@@ -134,17 +134,6 @@ section,footer{width:100%;}
 }
 .date{color:#727272}
 
-@media(max-width:767px){
-  .about-grid{grid-template-columns:1fr;row-gap:28px}
-  .portrait{width:60%}
-  .education,.licenses{margin-top:0;font-size:12px}
-  .education h3,.licenses h3{font-size:15px}
-  .education p,.licenses p{white-space:normal}
-  .signature{font-size:22px}
-  .intro{max-width:100%;font-size:12px}
-  .intro .intro-title{font-size:14px}
-}
-
 /* TOOLS : 옆으로 천천히 순환하는 슬라이드 */
 .tools{
   overflow:hidden;
@@ -250,9 +239,18 @@ section,footer{width:100%;}
 @media(max-width:767px){
   .section-inner,.hero-inner{width:calc(100% - 48px)}
   .work-project{width:82%}
-  .about-records{margin-top:3.5%}
   .ai-pill{width:34%}
   .ai-row p{font-size:8px}
+
+  /* ABOUT ME 모바일 */
+  .about-grid{grid-template-columns:1fr;row-gap:28px}
+  .portrait{width:60%}
+  .education,.licenses{margin-top:0;font-size:12px}
+  .education h3,.licenses h3{font-size:15px}
+  .education p,.licenses p{white-space:normal}
+  .signature{font-size:22px}
+  .intro{max-width:100%;font-size:12px}
+  .intro .intro-title{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -276,9 +274,18 @@ section,footer{width:100%;}
 <section class="about" aria-labelledby="about-title" data-node-id="64:33">
   <div class="section-inner about-inner">
     <h2 class="section-title" id="about-title">ABOUT ME</h2>
-    <div class="about-profile">
-      <div class="portrait" aria-label="프로필 이미지 자리"></div>
-      <div class="profile-copy">
+
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="portrait" aria-label="프로필 이미지 자리"></div>
+        <div class="education">
+          <h3>EDUCATION</h3>
+          <p><span class="date">2026.08 - 2026.12</span> - AI 활용 웹디자인·웹퍼블리셔 UI/UX 디자인 수료 - 하이미디어아카데미</p>
+          <p><span class="date">2024.03 - 2027.02</span> - 서울신정고등학교 졸업예정</p>
+        </div>
+      </div>
+
+      <div class="about-right">
         <div class="signature">jeong min kim</div>
         <div class="intro">
           <p class="intro-title">안녕하세요! 서울신정고등학교 웹크리에이터과 김정민 입니다.</p>
@@ -286,23 +293,17 @@ section,footer{width:100%;}
           <p>저는 디자인과 웹 구현뿐만 아니라 콘텐츠 기획과 AI 활용에도 관심이 많아, 아이디어를 다양한 방식으로 시각화하는 과정을 즐깁니다.</p>
           <p>새로운 것을 배우는 것을 좋아하며, 맡은 일에 애정을 가지고 책임감 있게 끝까지 해냅니다. 배우며 쌓은 역량을 작업물에 충분히 담아내고자 합니다.</p>
         </div>
+        <div class="licenses">
+          <h3>LICENSES</h3>
+          <p><span class="date">2024.05</span> - GTQ그래픽기술자격 1급</p>
+          <p><span class="date">2025.07</span> - GTQ일러스트 1급</p>
+          <p><span class="date">2026.05</span> - ITQ 한글엑셀 A등급</p>
+          <p><span class="date">2025.08</span> - ITQ한글파워포인트 A등급</p>
+          <p><span class="date">2026.07</span> - 컴퓨터그래픽기능사</p>
+        </div>
       </div>
     </div>
-    <div class="about-records">
-      <div class="education">
-        <h3>EDUCATION</h3>
-        <p><span class="date">2026.08 - 2026.12</span> - AI 활용 웹디자인·웹퍼블리셔 UI/UX 디자인 수료 - 하이미디어아카데미</p>
-        <p><span class="date">2024.03 - 2027.02</span> - 서울신정고등학교 졸업예정</p>
-      </div>
-      <div class="licenses">
-        <h3>LICENSES</h3>
-        <p><span class="date">2024.05</span> - GTQ그래픽기술자격 1급</p>
-        <p><span class="date">2025.07</span> - GTQ일러스트 1급</p>
-        <p><span class="date">2026.05</span> - ITQ 한글엑셀 A등급</p>
-        <p><span class="date">2025.08</span> - ITQ한글파워포인트 A등급</p>
-        <p><span class="date">2026.07</span> - 컴퓨터그래픽기능사</p>
-      </div>
-    </div>
+
     <div class="tools" aria-label="사용 도구">
       <div class="tools-track">
         <div class="tools-group">
@@ -389,9 +390,4 @@ section,footer{width:100%;}
 </section>
 
 <footer class="contact">
-  <h2>더 궁금한게 있으신가요?</h2>
-  <a href="mailto:kjm080917@gmail.com">kjm080917@gmail.com</a>
-</footer>
-</main>
-</div>
-</body></html>
+  <h2>더 궁금한게
