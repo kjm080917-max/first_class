@@ -90,7 +90,14 @@ section,footer{width:100%;}
 .portrait{
   width:53%;
   aspect-ratio:549/481;
+  overflow:hidden;
   background:#eaeaea;
+}
+.portrait img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
 }
 .education{
   margin-top:clamp(28px,5.5vw,66px);
@@ -313,7 +320,7 @@ section,footer{width:100%;}
 
     <div class="about-grid">
       <div class="about-left">
-        <div class="portrait" aria-label="프로필 이미지 자리"></div>
+        <div class="portrait"><img src="img/in.jpg" alt="김정민 프로필 사진"></div>
         <div class="education">
           <h3>EDUCATION</h3>
           <p><span class="date">2026.08 - 2026.12</span> - AI 활용 웹디자인·웹퍼블리셔 UI/UX 디자인 수료 - 하이미디어아카데미</p>
