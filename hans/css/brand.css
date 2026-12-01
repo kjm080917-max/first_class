@@ -888,3 +888,9 @@
   content:none !important;
   display:none !important;
 }
+
+
+/* 브랜드 스토리 매장 패널 이미지 교체 */
+.brand-intro .brand-intro__panel{
+  background-image:url("../img/store02.png") !important;
+}
