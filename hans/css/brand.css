@@ -968,3 +968,19 @@
   .brand-history__copy h3{font-size:19px}
   .brand-history__copy p{font-size:13px}
 }
+
+
+/* 브랜드 스토리 영문 타이포그래피 및 브랜드 오렌지 적용 */
+.brand-page .brand-intro__eyebrow,
+.brand-page .brand-intro__caption > span{
+  font-family:"Pretendard Variable",Pretendard,sans-serif !important;
+  color:var(--color-brand-orange,#ff552e) !important;
+  font-weight:700;
+}
+.brand-page .brand-intro__ornament{
+  color:var(--color-brand-orange,#ff552e) !important;
+  font-family:"Pretendard Variable",Pretendard,sans-serif !important;
+}
+.brand-page .brand-intro__heading h2{
+  color:var(--color-brand-orange,#ff552e) !important;
+}
