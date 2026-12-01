@@ -894,3 +894,31 @@
 .brand-intro .brand-intro__panel{
   background-image:url("../img/store02.png") !important;
 }
+
+
+/* 브랜드 스토리: 4개 패널 대신 매장 사진 한 장 표시 */
+.brand-intro .brand-intro__gallery{
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  width:100% !important;
+  max-width:900px !important;
+  height:auto !important;
+  min-height:0 !important;
+  margin:48px auto 0 !important;
+  padding:0 !important;
+  gap:0 !important;
+  overflow:visible !important;
+  background:transparent !important;
+}
+.brand-intro .brand-intro__gallery:before{display:none !important}
+.brand-intro .brand-intro__store-image{
+  display:block;
+  width:100%;
+  max-width:900px;
+  height:auto;
+  object-fit:contain;
+  border-radius:0;
+  position:relative;
+  z-index:2;
+}
