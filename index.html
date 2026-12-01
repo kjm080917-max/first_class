@@ -105,17 +105,33 @@ section,footer{width:100%;}
 .education h3,.licenses h3{margin-bottom:2.2%;font-size:clamp(6px,1.56vw,18px);line-height:1.2;font-weight:750}
 .education p,.licenses p{margin-bottom:1.6%;white-space:nowrap}
 .date{color:#727272}
+
+/* TOOLS : 옆으로 천천히 순환하는 슬라이드 */
 .tools{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:2%;
+  overflow:hidden;
   margin-top:7%;
-  padding-bottom:0;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);
 }
-.tool{width:clamp(23px,7.75vw,89px);flex:0 1 auto}
+.tools-track{
+  display:flex;
+  width:max-content;
+  animation:tools-scroll 30s linear infinite; /* 30s = 한 바퀴 시간 (클수록 느림) */
+  will-change:transform;
+}
+.tools:hover .tools-track{animation-play-state:paused}
+.tools-group{display:flex;align-items:center;flex:none}
+.tool{
+  width:clamp(23px,7.75vw,89px);
+  flex:none;
+  margin-right:clamp(24px,6vw,70px);
+}
 .tool img{width:100%;height:auto;object-fit:contain}
 .tool .fallback{display:none}
+@keyframes tools-scroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
 
 /* WORK */
 .work{
@@ -199,7 +215,9 @@ section,footer{width:100%;}
   .ai-pill{width:34%}
   .ai-row p{font-size:8px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
@@ -247,14 +265,28 @@ section,footer{width:100%;}
       </div>
     </div>
     <div class="tools" aria-label="사용 도구">
-      <div class="tool"><img src="img/id.png" alt="InDesign"></div>
-      <div class="tool"><img src="img/ai.png" alt="Illustrator"></div>
-      <div class="tool"><img src="img/ps.png" alt="Photoshop"></div>
-      <div class="tool"><img src="img/fi.png" alt="Figma"></div>
-      <div class="tool"><img src="img/css.png" alt="CSS"></div>
-      <div class="tool"><img src="img/html.png" alt="HTML"></div>
-      <div class="tool"><img src="img/js.png" alt="JavaScript"></div>
-      <div class="tool"><img src="img/vco.png" alt="VS Code"></div>
+      <div class="tools-track">
+        <div class="tools-group">
+          <div class="tool"><img src="img/id.png" alt="InDesign"></div>
+          <div class="tool"><img src="img/ai.png" alt="Illustrator"></div>
+          <div class="tool"><img src="img/ps.png" alt="Photoshop"></div>
+          <div class="tool"><img src="img/fi.png" alt="Figma"></div>
+          <div class="tool"><img src="img/css.png" alt="CSS"></div>
+          <div class="tool"><img src="img/html.png" alt="HTML"></div>
+          <div class="tool"><img src="img/js.png" alt="JavaScript"></div>
+          <div class="tool"><img src="img/vco.png" alt="VS Code"></div>
+        </div>
+        <div class="tools-group" aria-hidden="true">
+          <div class="tool"><img src="img/id.png" alt=""></div>
+          <div class="tool"><img src="img/ai.png" alt=""></div>
+          <div class="tool"><img src="img/ps.png" alt=""></div>
+          <div class="tool"><img src="img/fi.png" alt=""></div>
+          <div class="tool"><img src="img/css.png" alt=""></div>
+          <div class="tool"><img src="img/html.png" alt=""></div>
+          <div class="tool"><img src="img/js.png" alt=""></div>
+          <div class="tool"><img src="img/vco.png" alt=""></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
