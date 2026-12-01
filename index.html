@@ -16,11 +16,11 @@ h1,h2,h3,p,figure{margin:0}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
 #viewport{width:100%;overflow-x:hidden}
-main{width:100%;max-width:1150px;margin:0 auto}
+main{width:100%;max-width:none;margin:0 auto}
 section,footer{width:100%;}
 
 /* 공통 콘텐츠 너비 */
-.section-inner{width:87.4%;margin:0 auto}
+.section-inner{width:calc(100% - 80px);max-width:1200px;margin:0 auto}
 
 /* HERO */
 .hero{
@@ -32,7 +32,8 @@ section,footer{width:100%;}
   font-family:Montserrat,'Pretendard Variable',sans-serif;
 }
 .hero-inner{
-  width:87.4%;
+  width:calc(100% - 80px);
+  max-width:1200px;
   height:100%;
   margin:0 auto;
   padding:19.8% 0 5%;
@@ -212,8 +213,8 @@ section,footer{width:100%;}
 .contact a{font-size:clamp(6px,1.56vw,18px);line-height:1.4}
 .contact a:hover{text-decoration:underline}
 
-@media(max-width:360px){
-  .section-inner,.hero-inner{width:88%}
+@media(max-width:767px){
+  .section-inner,.hero-inner{width:calc(100% - 48px)}
   .work-project{width:82%}
   .about-records{margin-top:3.5%}
   .ai-pill{width:34%}
