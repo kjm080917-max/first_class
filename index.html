@@ -577,7 +577,7 @@ section,footer{width:100%;}
 .ai-row--two p{text-align:right}
 .ai-row--three .ai-pill{order:2}
 .ai-row--three p{text-align:right}
-/* AI 활용 능력 카드 */
+/* AI 활용 능력 카드 (플립) */
 .ai-cards{
   margin-top:clamp(28px,5.5vw,64px);
   display:grid;
@@ -586,26 +586,55 @@ section,footer{width:100%;}
   align-items:start;
 }
 .ai-card{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  min-height:clamp(280px,30vw,360px);
-  padding:clamp(24px,2.8vw,36px);
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  border-radius:clamp(24px,3.6vw,44px);
-  background:#fff;
-  color:#3a3a3a;
-  box-shadow:0 2px 15px rgba(0,0,0,.09);
-  transition:transform .5s cubic-bezier(.22,.7,.2,1), background .4s ease, color .4s ease, box-shadow .4s ease;
+  --glow:rgba(205,240,110,.95);
+  display:block;
+  width:100%;
+  height:clamp(260px,28vw,340px);
+  padding:0;
+  border:0;
+  background:none;
+  font:inherit;
+  color:inherit;
+  text-align:left;
+  cursor:pointer;
+  perspective:1200px;
+  -webkit-tap-highlight-color:transparent;
 }
-.ai-card:nth-child(1){--glow:rgba(205,240,110,.95)}
 .ai-card:nth-child(2){--glow:rgba(255,225,130,.95);margin-top:clamp(24px,4vw,56px)}
 .ai-card:nth-child(3){--glow:rgba(255,170,85,.9);margin-top:clamp(48px,8vw,112px)}
+.ai-card:focus-visible{outline:2px solid #454545;outline-offset:6px;border-radius:30px}
 
-/* 모서리 그라데이션 */
-.ai-card::before{
+.ai-inner-card{
+  position:relative;
+  display:block;
+  width:100%;
+  height:100%;
+  transform-style:preserve-3d;
+  transition:transform .8s cubic-bezier(.4,.1,.2,1);
+}
+.ai-card.is-flipped .ai-inner-card{transform:rotateY(180deg)}
+
+.ai-face{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  padding:clamp(22px,2.6vw,34px);
+  border-radius:clamp(24px,3.6vw,44px);
+  box-shadow:0 2px 15px rgba(0,0,0,.09);
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+}
+
+/* 앞면 */
+.ai-front{
+  isolation:isolate;
+  justify-content:space-between;
+  background:#fff;
+  color:#3a3a3a;
+}
+.ai-front::before{
   content:"";
   position:absolute;
   z-index:-1;
@@ -616,9 +645,7 @@ section,footer{width:100%;}
   border-radius:50%;
   filter:blur(14px);
   background:radial-gradient(circle,var(--glow) 0%,transparent 68%);
-  transition:transform .7s cubic-bezier(.22,.7,.2,1);
 }
-
 .ai-num{
   font-family:Montserrat,'Pretendard Variable',sans-serif;
   font-size:clamp(36px,5vw,64px);
@@ -626,38 +653,38 @@ section,footer{width:100%;}
   font-weight:800;
   letter-spacing:-.04em;
   color:#c4c4c4;
-  transition:color .4s ease;
 }
+.ai-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(10px,1.2vw,16px)}
 .ai-label{
   display:inline-flex;
-  margin:0 0 clamp(12px,1.4vw,18px);
   padding:.45em 1.2em;
-  border:1px solid currentColor;
+  border:1px solid #3a3a3a;
   border-radius:100px;
   font-size:clamp(14px,1.7vw,20px);
   line-height:1.2;
   font-weight:700;
 }
-.ai-desc{
-  margin:0;
-  color:#666;
-  font-size:clamp(13px,1.4vw,16px);
-  line-height:1.6;
-  word-break:keep-all;
-  transition:color .4s ease;
-}
+.ai-hint{font-size:clamp(11px,1.1vw,13px);color:#999}
 
-/* 호버 (마우스 있는 기기만) */
-@media(hover:hover){
-  .ai-card:hover{
-    transform:translateY(-10px);
-    background:#3a3a3a;
-    color:#fff;
-    box-shadow:0 14px 36px rgba(0,0,0,.18);
-  }
-  .ai-card:hover::before{transform:scale(1.25)}
-  .ai-card:hover .ai-num{color:rgba(255,255,255,.35)}
-  .ai-card:hover .ai-desc{color:rgba(255,255,255,.8)}
+/* 뒷면 */
+.ai-back{
+  justify-content:center;
+  gap:clamp(12px,1.6vw,20px);
+  background:#3a3a3a;
+  color:#fff;
+  transform:rotateY(180deg);
+}
+.ai-back-label{
+  font-size:clamp(13px,1.3vw,15px);
+  font-weight:700;
+  color:rgba(255,255,255,.55);
+  letter-spacing:.02em;
+}
+.ai-desc{
+  font-size:clamp(15px,1.7vw,20px);
+  line-height:1.55;
+  font-weight:600;
+  word-break:keep-all;
 }
 
 /* 인트로 모션 */
@@ -677,14 +704,13 @@ section,footer{width:100%;}
   .ai-cards{grid-template-columns:1fr}
   .ai-card,
   .ai-card:nth-child(2),
-  .ai-card:nth-child(3){margin-top:0}
-  .ai-card{min-height:0;gap:36px}
+  .ai-card:nth-child(3){margin-top:0;height:clamp(200px,48vw,260px)}
 }
 
 @media(prefers-reduced-motion:reduce){
   .js .ai-card,
   .js .ai-card.is-visible{opacity:1;animation:none}
-  .ai-card,.ai-card::before{transition:none}
+  .ai-inner-card{transition:none}
 }
 /* FOOTER */
 .contact{
@@ -901,13 +927,55 @@ section,footer{width:100%;}
 <section class="ai" aria-labelledby="ai-title" data-node-id="64:139">
   <div class="section-inner ai-inner">
     <h2 class="section-title" id="ai-title">AI 활용 능력</h2>
-    <div class="ai-cards">
-      <article class="ai-card" style="--i:0">
-        <span class="ai-num">1</span>
-        <div class="ai-body">
-          <h3 class="ai-label">코드 점검</h3>
-          <p class="ai-desc">AI가 짠 코드를 그대로 쓰지 않고 오류와 중복을 찾아 직접 다듬기</p>
-        </div>
+   <div class="ai-cards">
+  <button type="button" class="ai-card" style="--i:0" aria-pressed="false">
+    <span class="ai-inner-card">
+      <span class="ai-face ai-front">
+        <span class="ai-num">01</span>
+        <span class="ai-bottom">
+          <span class="ai-label">코드 점검</span>
+          <span class="ai-hint">눌러서 보기 ↻</span>
+        </span>
+      </span>
+      <span class="ai-face ai-back">
+        <span class="ai-back-label">코드 점검</span>
+        <span class="ai-desc">AI가 짠 코드를 그대로 쓰지 않고 오류와 중복을 찾아 직접 다듬기</span>
+      </span>
+    </span>
+  </button>
+
+  <button type="button" class="ai-card" style="--i:1" aria-pressed="false">
+    <span class="ai-inner-card">
+      <span class="ai-face ai-front">
+        <span class="ai-num">02</span>
+        <span class="ai-bottom">
+          <span class="ai-label">막힘 해소</span>
+          <span class="ai-hint">눌러서 보기 ↻</span>
+        </span>
+      </span>
+      <span class="ai-face ai-back">
+        <span class="ai-back-label">막힘 해소</span>
+        <span class="ai-desc">에러 메시지와 상황을 정리해 여러 해결 방법을 비교해 선택</span>
+      </span>
+    </span>
+  </button>
+
+  <button type="button" class="ai-card" style="--i:2" aria-pressed="false">
+    <span class="ai-inner-card">
+      <span class="ai-face ai-front">
+        <span class="ai-num">03</span>
+        <span class="ai-bottom">
+          <span class="ai-label">개념 학습</span>
+          <span class="ai-hint">눌러서 보기 ↻</span>
+        </span>
+      </span>
+      <span class="ai-face ai-back">
+        <span class="ai-back-label">개념 학습</span>
+        <span class="ai-desc">코드 다듬기 / 디버깅 / 새 문법 익히기</span>
+      </span>
+    </span>
+  </button>
+</div>
       </article>
       <article class="ai-card" style="--i:1">
         <span class="ai-num">2</span>
@@ -1024,11 +1092,19 @@ document.querySelectorAll('.work-image').forEach(function(card){
   }, { threshold:0.3, rootMargin:'0px 0px -8% 0px' });
   blocks.forEach(function(b){ io.observe(b); });
 })();
-   /* AI 활용 능력: 카드 스크롤 등장 */
+ /* AI 활용 능력: 카드 스크롤 등장 + 클릭하면 뒤집기 */
 (function(){
   var wrap = document.querySelector('.ai-cards');
   var cards = document.querySelectorAll('.ai-card');
   if(!wrap) return;
+
+  cards.forEach(function(card){
+    card.addEventListener('click', function(){
+      var on = card.classList.toggle('is-flipped');
+      card.setAttribute('aria-pressed', on);
+    });
+  });
+
   function show(){ cards.forEach(function(c){ c.classList.add('is-visible'); }); }
   if(!('IntersectionObserver' in window)){ show(); return; }
   var io = new IntersectionObserver(function(entries){
