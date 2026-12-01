@@ -831,3 +831,24 @@
     font-size:clamp(11px,3.2vw,18px);
   }
 }
+
+/* 시간·휴식 단어 위에만 가운데 점 두 개 표시 */
+.brand-intro__emphasis{
+  position:relative;
+  text-emphasis:none;
+  -webkit-text-emphasis:none;
+}
+.brand-intro__emphasis:before,
+.brand-intro__emphasis--orange:before{
+  content:"" !important;
+  position:absolute;
+  top:-.42em;
+  left:50%;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:currentColor;
+  box-shadow:8px 0 0 currentColor;
+  transform:translateX(-6px);
+}
+.brand-intro__mont:before{content:none !important}
