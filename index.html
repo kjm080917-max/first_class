@@ -511,8 +511,10 @@ section,footer{width:100%;}
   width:0;
   height:100%;
   border-radius:inherit;
-  background:#3b8b8f;
-  transition:width 1s cubic-bezier(.22,.7,.2,1), background .35s ease;
+  background:linear-gradient(90deg,#c8f060 0%,#ffe36e 50%,#ff9f55 100%);
+  background-size:var(--bar-w,100%) 100%;
+  transition:width 1s cubic-bezier(.22,.7,.2,1);
+   box-shadow:0 0 12px rgba(255,200,110,.55); 
 }
 .meter-pct{
   width:3.4em;
@@ -535,7 +537,7 @@ section,footer{width:100%;}
 .skill-row:hover .meter-track,
 .skill-row:focus-visible .meter-track{background:rgba(255,255,255,.2)}
 .skill-row:hover .meter-fill,
-.skill-row:focus-visible .meter-fill{width:var(--level);background:#7fd0d4}
+.skill-row:focus-visible .meter-fill{width:var(--level)}
 .skill-row:hover .meter-pct,
 .skill-row:focus-visible .meter-pct{opacity:1;transform:none}
 
@@ -943,7 +945,7 @@ section,footer{width:100%;}
       <button type="button" class="ai-card" style="--i:0" aria-pressed="false">
         <span class="ai-inner-card">
           <span class="ai-face ai-front">
-            <span class="ai-num">1</span>
+            <span class="ai-num">01</span>
             <span class="ai-bottom">
               <span class="ai-label">코드 점검</span>
               <span class="ai-hint">눌러서 보기 ↻</span>
@@ -959,7 +961,7 @@ section,footer{width:100%;}
       <button type="button" class="ai-card" style="--i:1" aria-pressed="false">
         <span class="ai-inner-card">
           <span class="ai-face ai-front">
-            <span class="ai-num">2</span>
+            <span class="ai-num">02</span>
             <span class="ai-bottom">
               <span class="ai-label">막힘 해소</span>
               <span class="ai-hint">눌러서 보기 ↻</span>
@@ -975,7 +977,7 @@ section,footer{width:100%;}
       <button type="button" class="ai-card" style="--i:2" aria-pressed="false">
         <span class="ai-inner-card">
           <span class="ai-face ai-front">
-            <span class="ai-num">3</span>
+            <span class="ai-num">03</span>
             <span class="ai-bottom">
               <span class="ai-label">개념 학습</span>
               <span class="ai-hint">눌러서 보기 ↻</span>
