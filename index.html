@@ -6,244 +6,341 @@
 <title>2026 PORTFOLIO</title>
 <!-- 1150px Figma coordinate layout; image assets are loaded from /img. -->
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap');
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css');
-[hidden]{display:none!important}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:white;color:#3a3a3a;font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',Arial,sans-serif}h1,h2,h3,p,figure,ul{margin:0}a{color:inherit;text-decoration:none}button{font:inherit}img{display:block;max-width:none}#viewport{width:100%;overflow:hidden}main{width:1150px;margin:auto;transform-origin:top center}section,footer{position:relative;width:1150px;overflow:hidden}h2{position:absolute;font-size:35px;line-height:42px;font-weight:700;color:#323232} .slot{position:absolute;overflow:hidden}.slot img{position:absolute;max-width:none}.slot img:not([src]){display:none}.hero{height:646.875px;color:#111113;background:radial-gradient(ellipse 42% 61% at 85% 57%,#ffb964 0%,#ffce8d 29%,#ffedbc 56%,transparent 100%),radial-gradient(ellipse 35% 60% at 14% 15%,#dcf5a0,transparent 100%),#faf8f2;font-family:Montserrat,Arial,sans-serif}.hero-bg{position:absolute;inset:0;width:1150px;height:646.875px}.hero-lines{position:absolute;inset:0;pointer-events:none}.hero .year{position:absolute;left:97.03125px;top:237.1875px;font-size:13.477px;line-height:16px}.hero h1{position:absolute;left:79.0625px;top:252.4609375px;font-size:141.953px;font-weight:700;line-height:173px;white-space:nowrap;letter-spacing:0}.hero-nav{position:absolute;left:86.25px;top:558.828125px;display:flex;gap:17.96875px;align-items:center}.hero-nav a{position:relative;display:grid;place-items:center;width:87.1484375px;height:30.546875px;font-family:Montserrat,'Pretendard Variable',sans-serif;font-size:12.578px;border:1px solid #111113;border-radius:30px;white-space:nowrap}.hero-nav a:nth-child(2){width:104.28894px}.hero-nav a:hover,.hero-nav a:focus-visible{background:#111113;color:#fff}.about{height:817px;background:white}.about h2{left:72px;top:83.125px}.portrait{position:absolute;left:72px;top:154.125px;width:276px;height:242px;background:#eaeaea}.signature{left:586px;top:140.125px;width:163px;height:38px}.signature img{width:118.43%;height:170.27%;left:-9.53%;top:-45.95%}.intro{position:absolute;left:592px;top:191px;width:394px;font-size:12px;line-height:14.4px;font-weight:400}.intro .intro-title{font-size:15px;line-height:18px;font-weight:600;white-space:nowrap}.intro p+p{margin-top:14px}.education,.licenses{position:absolute;font-size:12px;line-height:14px}.education{left:72px;top:448.125px;width:453px}.licenses{left:592px;top:408.125px;width:188px}.education h3,.licenses h3{font-size:18px;line-height:21px;font-weight:700;margin-bottom:10px}.licenses h3{margin-bottom:12px}.education p,.licenses p{white-space:nowrap;margin-bottom:10px}.date{color:#727272}.tools{position:absolute;left:48px;top:645px;display:flex;align-items:center;gap:50px}.tool{width:89px;height:89px;position:relative;overflow:hidden;flex:none}.tool:nth-child(7){width:81px;height:81px}.tool .slot{inset:auto}.tool .normal{width:100%;height:100%;object-fit:cover}.tool .fallback{position:absolute;inset:0;display:grid;place-items:center;color:#727272;font-size:12px;text-align:center}.tool .slot:has(img[src])+.fallback{display:none}.caption{position:absolute;font-size:12px;line-height:14px;color:#6d6d6d}.caption h3{font-size:22px;line-height:26px;font-weight:700;color:#3a3a3a;margin-bottom:5px;white-space:nowrap}.skills{height:814px;background:linear-gradient(#faf7ef,#fff)}.skills-bg,.ai-bg{position:absolute;inset:0;width:1150px;height:814px}.skills h2,.ai h2{left:74px;top:58px;color:#3a3a3a}.skill-table{position:absolute;left:74.4508667px;top:159.8153076px;width:1001.0982666px;border-top:1px solid #3a3a3a}.skill-row{height:92.8463px;border-bottom:1px solid #3a3a3a;display:flex;align-items:center;gap:37px}.skill-row:last-child{height:94.17649px}.skill-row dt{width:136px;flex:none;font-size:18px;font-weight:600;white-space:nowrap}.skill-row dd{margin:0;font-size:15px;color:#727272;white-space:nowrap}.skill-table dl{margin:0}.ai{height:814px;background:white}.ai-glow{position:absolute;width:952px;height:952px;left:99px;top:-50px;background:radial-gradient(circle,rgba(255,184,69,.72),rgba(255,226,111,.47) 31%,rgba(255,245,193,.15) 51%,transparent 70%);pointer-events:none}.ai-glow img{width:100%;height:100%}.ai-box{position:absolute;width:350px;height:172px;display:grid;place-items:center;border:1px solid #000;background:white;border-radius:80px;font-size:32px;font-weight:700;color:#3a3a3a}.ai-box.one{left:74px;top:156px}.ai-box.two{left:400px;top:321px}.ai-box.three{left:750px;top:498px}.ai-description{position:absolute;font-size:28px;line-height:33px;color:#727272;white-space:nowrap;font-weight:400}.ai-description.one{left:466px;top:205px;width:416px}.ai-description.two{left:29px;top:381px;width:371px;text-align:center}.ai-description.three{left:299px;top:570px;width:428px;text-align:center}.contact{height:741px;background:#454545;color:white;text-align:center}.contact h2{position:absolute;top:316px;left:50%;transform:translateX(-50%);font-size:45px;line-height:54px;white-space:nowrap;color:white}.contact a{position:absolute;left:50%;transform:translateX(-50%);top:391px;font-size:18px;line-height:21px;white-space:nowrap}.contact a:hover{text-decoration:underline}a:focus-visible{outline:2px solid currentColor;outline-offset:4px} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* 공통 이미지 표시 설정 */
-.hero-bg{object-fit:cover;object-position:center;width:100%;height:100%}
-.tool .normal{object-fit:contain}
-.signature{font-family:"Segoe Script",cursive;font-style:italic}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:#3a3a3a;background:#fff;font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+#viewport{width:100%;overflow-x:hidden}
+main{width:100%;max-width:1150px;margin:0 auto}
+section,footer{width:100%;}
 
-/* Full-bleed sections: backgrounds reach both browser edges,
-   while the original 1150px Figma composition stays centered. */
-#viewport{width:100%;overflow-x:clip;overflow-y:visible}
-main{width:1150px;margin:0 auto}
-section,footer{
-  width:100vw;
-  left:50%;
-  margin-left:-50vw;
-}
-.hero-bg{width:100%;height:100%;object-fit:cover}
-.hero > :not(.hero-bg),
-.about > *,
-.skills > *,
-.ai > *{
-  translate: max(0px, calc((100vw - 1150px) / 2)) 0;
-}
-.contact h2,
-.contact a{
-  left:50%;
-  transform:translateX(-50%);
-  text-align:center;
-}
-@media(max-width:1150px){
-  section,footer{width:1150px;left:0;margin-left:0}
-  .hero > :not(.hero-bg),
-  .about > *,
-  .skills > *,
-  .ai > *{translate:0 0}
-  .contact h2,.contact a{transform:translateX(-50%)}
-}
+/* 공통 콘텐츠 너비 */
+.section-inner{width:87.4%;margin:0 auto}
 
-/* WORK: Figma 프레임(1150 × 1485) 기준 단일 좌표계 */
-.work{
-  height:1485px;
-  background:linear-gradient(white 0%,#fefdf9 62.981%,#fdfaf3 96.154%);
+/* HERO */
+.hero{
+  height:56.25vw;
+  max-height:647px;
+  min-height:220px;
+  color:#111113;
+  background:#faf8f2 url("img/background.png") center center/cover no-repeat;
+  font-family:Montserrat,'Pretendard Variable',sans-serif;
 }
-.work h2{
-  left:74px;
-  top:72px;
-}
-.work-link{
-  position:absolute;
-  display:block;
-  z-index:2;
-  width:789px;
-  height:463px;
-}
-.work-link--hans{
-  left:74px;
-  top:167px;
-}
-.work-link--atrix{
-  left:292px;
-  top:662px;
-}
-.work-card{
-  position:relative;
-  width:100%;
+.hero-inner{
+  width:87.4%;
   height:100%;
-  margin:0;
-  overflow:hidden;
-  background:transparent;
-  border:0;
-  border-radius:0;
-  box-shadow:none;
+  margin:0 auto;
+  padding:19.8% 0 5%;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
 }
-.work-art{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  object-position:center;
-}
-.work .caption{
-  position:absolute;
-  font-size:12px;
-  line-height:14px;
-  color:#6d6d6d;
-}
-.work .caption h3{
-  margin:0 0 5px;
-  color:#3a3a3a;
-  font-size:22px;
-  line-height:26px;
-  font-weight:700;
+.hero-year{font-size:clamp(5px,1.17vw,13.5px);line-height:1}
+.hero h1{
+  margin-top:1.7%;
+  font-size:clamp(42px,12.35vw,142px);
+  line-height:1;
+  font-weight:800;
+  letter-spacing:-.045em;
   white-space:nowrap;
 }
-.work .caption.first{
-  left:74px;
-  top:662px;
+.hero-nav{display:flex;align-items:center;gap:clamp(7px,1.56vw,18px);margin-top:auto}
+.hero-nav a{
+  min-width:clamp(35px,7.58vw,87px);
+  min-height:clamp(12px,2.66vw,31px);
+  padding:0 8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #111113;
+  border-radius:30px;
+  font-family:'Pretendard Variable',sans-serif;
+  font-size:clamp(5px,1.1vw,12.5px);
+  white-space:nowrap;
 }
-.work .caption.second{
-  right:69px;
-  top:1151px;
-  text-align:right;
+.hero-nav a:nth-child(2){min-width:clamp(40px,9.07vw,104px)}
+.hero-nav a:hover,.hero-nav a:focus-visible{background:#111113;color:#fff}
+
+/* ABOUT ME */
+.about{
+  height:71.05vw;
+  max-height:817px;
+  min-height:300px;
+  background:#fff;
 }
-.work-link:hover .work-art{opacity:.94}
-.work-link:focus-visible{
-  outline:3px solid #454545;
-  outline-offset:6px;
+.about-inner{
+  height:100%;
+  padding-top:7.2%;
+  display:flex;
+  flex-direction:column;
 }
-
-
-/* =========================================================
-   GLOBAL LAYOUT RESET
-   Preserve: typography, colors, borders, padding
-   Reset: positioning, sizing, display, flex/grid, spacing,
-          transforms, overflow and other layout behavior
-   ========================================================= */
-*, *::before, *::after {
-  box-sizing: content-box !important;
-  display: revert !important;
-  position: static !important;
-  inset: auto !important;
-  top: auto !important;
-  right: auto !important;
-  bottom: auto !important;
-  left: auto !important;
-  z-index: auto !important;
-
-  width: auto !important;
-  height: auto !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  max-width: none !important;
-  max-height: none !important;
-
-  margin: 0 !important;
-  flex: initial !important;
-  flex-flow: initial !important;
-  flex-direction: initial !important;
-  flex-wrap: initial !important;
-  flex-grow: 0 !important;
-  flex-shrink: 1 !important;
-  flex-basis: auto !important;
-  grid: none !important;
-  grid-area: auto !important;
-  grid-template: none !important;
-  grid-auto-flow: row !important;
-  grid-auto-rows: auto !important;
-  grid-auto-columns: auto !important;
-  gap: normal !important;
-  row-gap: normal !important;
-  column-gap: normal !important;
-
-  align-items: normal !important;
-  align-content: normal !important;
-  align-self: auto !important;
-  justify-items: normal !important;
-  justify-content: normal !important;
-  justify-self: auto !important;
-  place-items: normal !important;
-  place-content: normal !important;
-
-  float: none !important;
-  clear: none !important;
-  transform: none !important;
-  transform-origin: initial !important;
-  translate: none !important;
-  rotate: none !important;
-  scale: none !important;
-  zoom: 1 !important;
-  aspect-ratio: auto !important;
-  overflow: visible !important;
-  overflow-x: visible !important;
-  overflow-y: visible !important;
-  object-fit: initial !important;
-  object-position: initial !important;
-  vertical-align: baseline !important;
-  text-align: initial !important;
-  white-space: normal !important;
-  box-shadow: none !important;
-  opacity: 1 !important;
+.section-title{
+  color:#3a3a3a;
+  font-size:clamp(14px,3.05vw,35px);
+  line-height:1.2;
+  font-weight:750;
+  letter-spacing:-.045em;
 }
+.about-profile{
+  display:flex;
+  align-items:flex-start;
+  gap:2.6%;
+  margin-top:2.5%;
+}
+.portrait{
+  flex:0 0 27.5%;
+  aspect-ratio:1.13;
+  background:#eaeaea;
+}
+.profile-copy{flex:1;min-width:0}
+.signature{
+  margin:0 0 2.2%;
+  color:#283456;
+  font-family:'Segoe Script',cursive;
+  font-size:clamp(8px,1.4vw,16px);
+  font-style:italic;
+}
+.intro{font-size:clamp(5px,1.04vw,12px);line-height:1.45;font-weight:400}
+.intro .intro-title{margin-bottom:1.8%;font-size:clamp(6px,1.3vw,15px);line-height:1.35;font-weight:650}
+.intro p+p{margin-top:2.2%}
+.about-records{display:flex;align-items:flex-start;margin-top:4.3%}
+.education,.licenses{width:50%;font-size:clamp(5px,1.04vw,12px);line-height:1.4}
+.education h3,.licenses h3{margin-bottom:2.2%;font-size:clamp(6px,1.56vw,18px);line-height:1.2;font-weight:750}
+.education p,.licenses p{margin-bottom:1.6%;white-space:nowrap}
+.date{color:#727272}
+.tools{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:2%;
+  margin-top:auto;
+  padding-bottom:5%;
+}
+.tool{width:clamp(23px,7.75vw,89px);flex:0 1 auto}
+.tool img{width:100%;height:auto;object-fit:contain}
+.tool .fallback{display:none}
+
+/* WORK */
+.work{
+  height:129.13vw;
+  max-height:1485px;
+  min-height:520px;
+  background:linear-gradient(180deg,#fff 0%,#fff 48%,#fdfaf3 100%);
+}
+.work-inner{height:100%;padding-top:6.3%;display:flex;flex-direction:column}
+.work-project{width:79%;display:flex;flex-direction:column}
+.work-project--hans{align-self:flex-start;margin-top:4.5%}
+.work-project--atrix{align-self:flex-end;margin-top:2.4%}
+.work-image{display:block;width:100%;border-radius:clamp(16px,4.4vw,50px);overflow:hidden;box-shadow:0 2px 15px rgba(0,0,0,.09)}
+.work-image img{width:100%;height:auto;aspect-ratio:789/463;object-fit:contain}
+.caption{margin-top:2.2%;font-size:clamp(5px,1.04vw,12px);line-height:1.35;color:#777}
+.caption h3{margin-bottom:.7%;font-size:clamp(8px,1.9vw,22px);line-height:1.25;font-weight:750;color:#3a3a3a;white-space:nowrap}
+.caption.second{text-align:right}
+.work-image:hover{box-shadow:0 4px 20px rgba(0,0,0,.13)}
+.work a:focus-visible{outline:2px solid #454545;outline-offset:4px}
+
+/* TOOL SKILLS */
+.skills{
+  height:70.78vw;
+  max-height:814px;
+  min-height:300px;
+  background:linear-gradient(180deg,#fdfbf5 0%,#fff 25%,#fff 100%);
+}
+.skills-inner{height:100%;padding-top:6.3%;display:flex;flex-direction:column}
+.skill-table{margin-top:5.2%;border-top:1px solid #858585}
+.skill-row{
+  min-height:clamp(35px,8.08vw,93px);
+  display:flex;
+  align-items:center;
+  border-bottom:1px solid #b8b8b8;
+}
+.skill-row dt{width:16.5%;flex:none;font-size:clamp(6px,1.17vw,13.5px);font-weight:650}
+.skill-row dd{margin:0;flex:1;color:#777;font-size:clamp(5px,1.04vw,12px);line-height:1.4}
+
+/* AI 활용 능력 */
+.ai{
+  height:70.78vw;
+  max-height:814px;
+  min-height:300px;
+  background:
+    radial-gradient(ellipse 48% 46% at 55% 53%,rgba(255,213,112,.55) 0%,rgba(255,237,190,.28) 54%,transparent 100%),
+    #fff;
+}
+.ai-inner{height:100%;padding-top:6.3%;display:flex;flex-direction:column}
+.ai-list{display:flex;flex-direction:column;gap:4.5%;margin-top:5.5%}
+.ai-row{min-height:clamp(67px,15vw,172px);display:flex;align-items:center;justify-content:space-between;gap:3%}
+.ai-pill{
+  width:35%;
+  min-height:clamp(67px,15vw,172px);
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #3a3a3a;
+  border-radius:100px;
+  background:#fff;
+  font-size:clamp(10px,2.78vw,32px);
+  font-weight:700;
+  text-align:center;
+}
+.ai-row p{flex:1;color:#777;font-size:clamp(8px,2.43vw,28px);line-height:1.35}
+.ai-row--two .ai-pill{order:2}
+.ai-row--two p{text-align:right}
+.ai-row--three .ai-pill{order:2}
+.ai-row--three p{text-align:right}
+
+/* FOOTER */
+.contact{
+  height:64.43vw;
+  max-height:741px;
+  min-height:260px;
+  padding:0 6%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:#454545;
+  color:#fff;
+  text-align:center;
+}
+.contact h2{margin-bottom:1.7%;font-size:clamp(16px,3.9vw,45px);line-height:1.25;font-weight:750;white-space:nowrap}
+.contact a{font-size:clamp(6px,1.56vw,18px);line-height:1.4}
+.contact a:hover{text-decoration:underline}
+
+@media(max-width:360px){
+  .section-inner,.hero-inner{width:88%}
+  .work-project{width:82%}
+  .about-records{margin-top:3.5%}
+  .ai-pill{width:34%}
+  .ai-row p{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div id="viewport"><main id="portfolio">
+<div id="viewport">
+<main id="portfolio">
 <section class="hero" aria-label="포트폴리오" data-node-id="64:4">
-<svg class="hero-lines" width="1150" height="646.875" viewBox="0 0 1150 646.875" aria-hidden="true"><path d="M0 329 C220 100 470 265 725 0 M527 647 C778 370 935 510 1150 375" fill="none" stroke="#aaa9a2" stroke-width=".85"/></svg>
-<img class="hero-bg" src="img/background.png" alt="" aria-hidden="true">
-<p class="year">2026</p><h1>PORTFOLIO</h1>
-<nav class="hero-nav" aria-label="작품 이동"><a href="#hans-work">웹사이트</a><a href="#atrix-work">상세페이지</a></nav>
+  <div class="hero-inner">
+    <p class="hero-year">2026</p>
+    <h1>PORTFOLIO</h1>
+    <nav class="hero-nav" aria-label="작품 이동">
+      <a href="#hans-work">웹사이트</a>
+      <a href="#atrix-work">상세페이지</a>
+    </nav>
+  </div>
 </section>
+
 <section class="about" aria-labelledby="about-title" data-node-id="64:33">
-<h2 id="about-title">ABOUT ME</h2><div class="portrait" aria-label="원본 시안의 프로필 자리"></div>
-<div class="signature slot">jeong min kim</div>
-<div class="intro"><p class="intro-title">안녕하세요! 서울신정고등학교 웹크리에이터과 김정민 입니다.</p><p>HTML, CSS, JavaScript, Figma 등 다양한 툴을 활용하여 웹사이트의 레이아웃과 디자인을 구성하고, 사용자가 쉽고 편하게 이용할 수 있는 화면을 만들기 위해<br>노력합니다.</p><p>저는 디자인과 웹 구현뿐만 아니라 콘텐츠 기획과 AI 활용에도 관심이 많아,<br>아이디어를 다양한 방식으로 시각화하는 과정을 즐깁니다.</p><p>새로운 것을 배우는 것을 좋아하며, 맡은 일에 애정을 가지고 책임감 있게 끝까지 해냅니다, 배우며 쌓은 역량을 작업물에 충분히 담아내고자 합니다.</p></div>
-<div class="education"><h3>EDUCATION</h3><p><span class="date">2026.08 - 2026.12</span> - AI 활용 웹디자인·웹퍼블리셔 UI/UX 디자인 수료 - 하이미디어아카데미</p><p><span class="date">2024.03 - 2027.02 - </span>서울신정고등학교 졸업예정</p></div>
-<div class="licenses"><h3>LICENSES</h3><p><span class="date">2024.05</span> - GTQ그래픽기술자격 1급</p><p><span class="date">2025.07</span> - GTQ일러스트 1급</p><p><span class="date">2026.05</span> - ITQ 한글엑셀 A등급</p><p><span class="date">2025.08</span> - ITQ한글파워포인트 A등급</p><p><span class="date">2026.07</span> - 컴퓨터그래픽기능사</p></div>
-<div class="tools" aria-label="사용 도구">
-<div class="tool"><span class="slot" style="left:14px;top:14px;width:61px;height:61px"><img class="normal" src="img/id.png" alt="InDesign"></span><span class="fallback">InDesign</span></div>
-<div class="tool"><span class="slot" style="left:12px;top:11px;width:66px;height:66px"><img class="normal" src="img/ai.png" alt="Illustrator"></span><span class="fallback">Illustrator</span></div>
-<div class="tool"><span class="slot" style="left:14px;top:15px;width:61px;height:59px"><img class="normal" src="img/ps.png" alt="Photoshop"></span><span class="fallback">Photoshop</span></div>
-<div class="tool"><span class="slot" style="left:13px;top:14px;width:64px;height:61px"><img class="normal" src="img/fi.png" alt="Figma"></span><span class="fallback">Figma</span></div>
-<div class="tool"><span class="slot" style="left:17px;top:5px;width:55px;height:78px"><img class="normal" src="img/css.png" alt="CSS"></span><span class="fallback">CSS</span></div>
-<div class="tool"><span class="slot" style="left:8px;top:8px;width:73px;height:73px"><img class="normal" src="img/html.png" alt="HTML"></span><span class="fallback">HTML</span></div>
-<div class="tool"><span class="slot" style="left:0;top:0;width:81px;height:81px"><img class="normal" src="img/js.png" alt="JavaScript"></span><span class="fallback">JavaScript</span></div>
-<div class="tool"><span class="slot" style="left:11px;top:11px;width:67px;height:67px;border-radius:11px"><img class="normal" src="img/vco.png" alt="VS Code"></span><span class="fallback">VS Code</span></div>
-</div></section>
-<section class="work" aria-labelledby="work-title" data-node-id="64:69"><h2 id="work-title">WORK</h2>
-<a class="work-link work-link--hans" href="hans/index.html" aria-label="한스케이크 상세페이지로 이동">
-<figure class="work-card hans" id="hans-work" aria-label="한스케이크 리뉴얼">
-<img class="work-art" src="img/work.png" alt="한스케이크 웹사이트 리뉴얼 작업물">
-</figure>
-</a>
-<div class="caption first"><h3>한스케이크 리뉴얼</h3><p>Web · UX/UI 디자인 · 퍼블리싱 · 반응형</p></div>
-<a class="work-link work-link--atrix" href="atrix/index.html" aria-label="아트릭스 상세페이지로 이동">
-<figure class="work-card atrix" id="atrix-work" aria-label="아트릭스 핸드크림 상세페이지 리뉴얼">
-<img class="work-art" src="img/work2.png" alt="아트릭스 핸드크림 상세페이지 리뉴얼 작업물">
-</figure>
-</a>
-<div class="caption second"><h3>아트릭스 핸드크림 상세페이지 리뉴얼</h3><p>Web · UX/UI 디자인 · 퍼블리싱 · 반응형</p></div>
+  <div class="section-inner about-inner">
+    <h2 class="section-title" id="about-title">ABOUT ME</h2>
+    <div class="about-profile">
+      <div class="portrait" aria-label="프로필 이미지 자리"></div>
+      <div class="profile-copy">
+        <div class="signature">jeong min kim</div>
+        <div class="intro">
+          <p class="intro-title">안녕하세요! 서울신정고등학교 웹크리에이터과 김정민 입니다.</p>
+          <p>HTML, CSS, JavaScript, Figma 등 다양한 툴을 활용하여 웹사이트의 레이아웃과 디자인을 구성하고, 사용자가 쉽고 편하게 이용할 수 있는 화면을 만들기 위해 노력합니다.</p>
+          <p>저는 디자인과 웹 구현뿐만 아니라 콘텐츠 기획과 AI 활용에도 관심이 많아, 아이디어를 다양한 방식으로 시각화하는 과정을 즐깁니다.</p>
+          <p>새로운 것을 배우는 것을 좋아하며, 맡은 일에 애정을 가지고 책임감 있게 끝까지 해냅니다. 배우며 쌓은 역량을 작업물에 충분히 담아내고자 합니다.</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-records">
+      <div class="education">
+        <h3>EDUCATION</h3>
+        <p><span class="date">2026.08 - 2026.12</span> - AI 활용 웹디자인·웹퍼블리셔 UI/UX 디자인 수료 - 하이미디어아카데미</p>
+        <p><span class="date">2024.03 - 2027.02</span> - 서울신정고등학교 졸업예정</p>
+      </div>
+      <div class="licenses">
+        <h3>LICENSES</h3>
+        <p><span class="date">2024.05</span> - GTQ그래픽기술자격 1급</p>
+        <p><span class="date">2025.07</span> - GTQ일러스트 1급</p>
+        <p><span class="date">2026.05</span> - ITQ 한글엑셀 A등급</p>
+        <p><span class="date">2025.08</span> - ITQ한글파워포인트 A등급</p>
+        <p><span class="date">2026.07</span> - 컴퓨터그래픽기능사</p>
+      </div>
+    </div>
+    <div class="tools" aria-label="사용 도구">
+      <div class="tool"><img src="img/id.png" alt="InDesign"></div>
+      <div class="tool"><img src="img/ai.png" alt="Illustrator"></div>
+      <div class="tool"><img src="img/ps.png" alt="Photoshop"></div>
+      <div class="tool"><img src="img/fi.png" alt="Figma"></div>
+      <div class="tool"><img src="img/css.png" alt="CSS"></div>
+      <div class="tool"><img src="img/html.png" alt="HTML"></div>
+      <div class="tool"><img src="img/js.png" alt="JavaScript"></div>
+      <div class="tool"><img src="img/vco.png" alt="VS Code"></div>
+    </div>
+  </div>
 </section>
-<section class="skills" aria-labelledby="skills-title" data-node-id="64:90"><h2 id="skills-title">TOOL SKILLS</h2>
-<div class="skill-table"><dl>
-<div class="skill-row"><dt>InDesign</dt><dd>그리드·페이지 레이아웃 구성, 편집 디자인 및 인쇄물 제작</dd></div>
-<div class="skill-row"><dt>Illustrator</dt><dd>아이콘·일러스트 제작, 패스파인더 및 벡터 그래픽 작업</dd></div>
-<div class="skill-row"><dt>Photoshop</dt><dd>이미지 보정, 누끼 및 합성, 상세페이지/비주얼 시안 작업</dd></div>
-<div class="skill-row"><dt>HTML / CSS / JS</dt><dd>반응형 웹페이지 마크업·스타일링 및 인터랙션/기능 구현 퍼블리싱</dd></div>
-<div class="skill-row"><dt>Figma</dt><dd>오토레이아웃, 컴포넌트·스타일 관리, 와이어프레임·UI 디자인 및 프로토타이핑</dd></div>
-<div class="skill-row"><dt>VS Code</dt><dd>코드 작성·수정 및 Git/GitHub 연동을 통한 프로젝트 관리 및 배포</dd></div>
-</dl></div></section>
-<section class="ai" aria-labelledby="ai-title" data-node-id="64:139"><div class="ai-glow"></div><h2 id="ai-title">AI 활용 능력</h2>
-<div class="ai-box one">코드 점검</div><p class="ai-description one">AI가 짠 코드를 그대로 쓰지 않고<br> 오류와 중복을 찾아 직접 다듬기</p>
-<div class="ai-box two">막힘 해소</div><p class="ai-description two">에러 메시지와 상황을 정리해<br>여러 해결 방법을 비교해 선택</p>
-<div class="ai-box three">개념 학습</div><p class="ai-description three">코드 다듬기 / 디버깅 / 새 문법 익히기</p></section>
-<footer class="contact" data-node-id="64:170"><h2>더 궁금한게 있으신가요?</h2><a href="mailto:kjm080917@gmail.com">kjm080917@gmail.com</a></footer>
-</main></div>
 
+<section class="work" aria-labelledby="work-title" data-node-id="64:69">
+  <div class="section-inner work-inner">
+    <h2 class="section-title" id="work-title">WORK</h2>
+    <article class="work-project work-project--hans">
+      <a class="work-image" href="hans/index.html" id="hans-work" aria-label="한스케이크 상세페이지로 이동">
+        <img src="img/work.png" alt="한스케이크 웹사이트 리뉴얼 작업물">
+      </a>
+      <div class="caption first">
+        <h3>한스케이크 리뉴얼</h3>
+        <p>Web · UX/UI 디자인 · 퍼블리싱 · 반응형</p>
+      </div>
+    </article>
+    <article class="work-project work-project--atrix">
+      <a class="work-image" href="atrix/index.html" id="atrix-work" aria-label="아트릭스 상세페이지로 이동">
+        <img src="img/work2.png" alt="아트릭스 핸드크림 상세페이지 리뉴얼 작업물">
+      </a>
+      <div class="caption second">
+        <h3>아트릭스 핸드크림 상세페이지 리뉴얼</h3>
+        <p>Web · UX/UI 디자인 · 퍼블리싱 · 반응형</p>
+      </div>
+    </article>
+  </div>
+</section>
 
+<section class="skills" aria-labelledby="skills-title" data-node-id="64:90">
+  <div class="section-inner skills-inner">
+    <h2 class="section-title" id="skills-title">TOOL SKILLS</h2>
+    <dl class="skill-table">
+      <div class="skill-row"><dt>InDesign</dt><dd>그리드·페이지 레이아웃 구성, 편집 디자인 및 인쇄물 제작</dd></div>
+      <div class="skill-row"><dt>Illustrator</dt><dd>아이콘·일러스트 제작, 패스파인더 및 벡터 그래픽 작업</dd></div>
+      <div class="skill-row"><dt>Photoshop</dt><dd>이미지 보정, 누끼 및 합성, 상세페이지/비주얼 시안 작업</dd></div>
+      <div class="skill-row"><dt>HTML / CSS / JS</dt><dd>반응형 웹페이지 마크업·스타일링 및 인터랙션/기능 구현 퍼블리싱</dd></div>
+      <div class="skill-row"><dt>Figma</dt><dd>오토레이아웃, 컴포넌트·스타일 관리, 와이어프레임·UI 디자인 및 프로토타이핑</dd></div>
+      <div class="skill-row"><dt>VS Code</dt><dd>코드 작성·수정 및 Git/GitHub 연동을 통한 프로젝트 관리 및 배포</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="ai" aria-labelledby="ai-title" data-node-id="64:139">
+  <div class="section-inner ai-inner">
+    <h2 class="section-title" id="ai-title">AI 활용 능력</h2>
+    <div class="ai-list">
+      <div class="ai-row ai-row--one">
+        <div class="ai-pill">코드 점검</div>
+        <p>AI가 짠 코드를 그대로 쓰지 않고<br>오류와 중복을 찾아 직접 다듬기</p>
+      </div>
+      <div class="ai-row ai-row--two">
+        <div class="ai-pill">막힘 해소</div>
+        <p>에러 메시지와 상황을 정리해<br>여러 해결 방법을 비교해 선택</p>
+      </div>
+      <div class="ai-row ai-row--three">
+        <div class="ai-pill">개념 학습</div>
+        <p>코드 다듬기 / 디버깅 / 새 문법 익히기</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="contact">
+  <h2>더 궁금한게 있으신가요?</h2>
+  <a href="mailto:kjm080917@gmail.com">kjm080917@gmail.com</a>
+</footer>
+</main>
+</div>
 </body></html>
