@@ -22,6 +22,39 @@
   .work-card.hans{left:170px;width:630px;height:385px}
   .work-card.atrix{left:410px;width:720px;height:440px}
 }
+
+/* Full-bleed sections: backgrounds reach both browser edges,
+   while the original 1150px Figma composition stays centered. */
+#viewport{width:100%;overflow-x:clip;overflow-y:visible}
+main{width:1150px;margin:0 auto}
+section,footer{
+  width:100vw;
+  left:50%;
+  margin-left:-50vw;
+}
+.hero-bg{width:100%;height:100%;object-fit:cover}
+.hero > :not(.hero-bg),
+.about > *,
+.work > *,
+.skills > *,
+.ai > *{
+  translate: max(0px, calc((100vw - 1150px) / 2)) 0;
+}
+.contact h2{
+  transform:translateX(calc(-50% + max(0px, (100vw - 1150px) / 2)));
+}
+.contact a{
+  transform:translateX(calc(-50% + max(0px, (100vw - 1150px) / 2)));
+}
+@media(max-width:1150px){
+  section,footer{width:1150px;left:0;margin-left:0}
+  .hero > :not(.hero-bg),
+  .about > *,
+  .work > *,
+  .skills > *,
+  .ai > *{translate:0 0}
+  .contact h2,.contact a{transform:translateX(-50%)}
+}
 </style>
 </head>
 <body>
