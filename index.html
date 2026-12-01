@@ -359,7 +359,7 @@ section,footer{width:100%;}
   clip-path:inset(0 100% 0 0);
   transition:clip-path 1.4s cubic-bezier(.65,0,.35,1);
 }
-.js .signature.is-visible{clip-path:inset(0 0 0 0)}
+.js .about-right.is-visible .signature{clip-path:inset(0 0 0 0)}
 
 .js .intro .intro-title,
 .js .intro p:not(.intro-title){
@@ -731,22 +731,20 @@ document.querySelectorAll('.work-image').forEach(function(card){
   }, { threshold:0.2, rootMargin:'0px 0px -8% 0px' });
   targets.forEach(function(el){ io.observe(el); });
 })();
-   /* ABOUT: 서명 + 소개글 스크롤 등장 */
+ /* ABOUT: 서명 + 소개글 스크롤 등장 */
 (function(){
-  var targets = document.querySelectorAll('.signature, .intro p');
-  if(!('IntersectionObserver' in window)){
-    targets.forEach(function(el){ el.classList.add('is-visible'); });
-    return;
+  var right = document.querySelector('.about-right');
+  var paras = document.querySelectorAll('.intro p');
+  if(!right) return;
+  function show(){
+    right.classList.add('is-visible');
+    paras.forEach(function(p){ p.classList.add('is-visible'); });
   }
+  if(!('IntersectionObserver' in window)){ show(); return; }
   var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting){
-        entry.target.classList.add('is-visible');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold:0.3, rootMargin:'0px 0px -8% 0px' });
-  targets.forEach(function(el){ io.observe(el); });
+    if(entries[0].isIntersecting){ show(); io.disconnect(); }
+  }, { threshold:0.25 });
+  io.observe(right);
 })();
 </script>
 </body>
