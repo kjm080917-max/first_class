@@ -55,6 +55,13 @@ section,footer{
   .ai > *{translate:0 0}
   .contact h2,.contact a{transform:translateX(-50%)}
 }
+
+.work-link{position:absolute;display:block;z-index:2}
+.work-link:has(.hans){left:170px;top:167px;width:630px;height:385px}
+.work-link:has(.atrix){left:410px;top:662px;width:720px;height:440px}
+.work-link .work-card{position:relative;left:auto;top:auto}
+.work-link:hover .work-art{opacity:.94}
+.work-link:focus-visible{outline:3px solid #454545;outline-offset:6px}
 </style>
 </head>
 <body>
@@ -82,13 +89,17 @@ section,footer{
 <div class="tool"><span class="slot" style="left:11px;top:11px;width:67px;height:67px;border-radius:11px"><img class="normal" src="img/vco.png" alt="VS Code"></span><span class="fallback">VS Code</span></div>
 </div></section>
 <section class="work" aria-labelledby="work-title" data-node-id="64:69"><h2 id="work-title">WORK</h2>
+<a class="work-link" href="hans/index.html" aria-label="한스케이크 상세페이지로 이동">
 <figure class="work-card hans" id="hans-work" aria-label="한스케이크 리뉴얼">
 <img class="work-art" src="img/work.png" alt="한스케이크 웹사이트 리뉴얼 작업물">
 </figure>
+</a>
 <div class="caption first"><h3>한스케이크 리뉴얼</h3><p>Web · UX/UI 디자인 · 퍼블리싱 · 반응형</p></div>
+<a class="work-link" href="atrix/index.html" aria-label="아트릭스 상세페이지로 이동">
 <figure class="work-card atrix" id="atrix-work" aria-label="아트릭스 핸드크림 상세페이지 리뉴얼">
 <img class="work-art" src="img/work2.png" alt="아트릭스 핸드크림 상세페이지 리뉴얼 작업물">
 </figure>
+</a>
 <div class="caption second"><h3>아트릭스 핸드크림 상세페이지 리뉴얼</h3><p>Web · UX/UI 디자인 · 퍼블리싱 · 반응형</p></div>
 </section>
 <section class="skills" aria-labelledby="skills-title" data-node-id="64:90"><h2 id="skills-title">TOOL SKILLS</h2>
