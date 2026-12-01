@@ -456,13 +456,31 @@ section,footer{width:100%;}
 .skills-inner{padding:100px 0;display:flex;flex-direction:column}
 .skill-table{margin-top:5.2%;border-top:1px solid #858585}
 .skill-row{
-  padding:24px 0;
+  padding:clamp(18px,2.6vw,32px) 0;
   display:flex;
   align-items:center;
   border-bottom:1px solid #b8b8b8;
 }
-.skill-row dt{width:16.5%;flex:none;font-size:clamp(6px,1.17vw,13.5px);font-weight:650}
-.skill-row dd{margin:0;flex:1;color:#777;font-size:clamp(5px,1.04vw,12px);line-height:1.4}
+.skill-row dt{
+  width:22%;
+  flex:none;
+  padding-right:16px;
+  font-size:clamp(14px,1.8vw,21px);
+  font-weight:700;
+  color:#3a3a3a;
+}
+.skill-row dd{
+  margin:0;
+  flex:1;
+  color:#555;
+  font-size:clamp(12px,1.4vw,16px);
+  line-height:1.5;
+}
+
+@media(max-width:767px){
+  .skill-row{flex-direction:column;align-items:flex-start;gap:6px}
+  .skill-row dt{width:100%;padding-right:0}
+}
 
 /* AI 활용 능력 */
 .ai{
