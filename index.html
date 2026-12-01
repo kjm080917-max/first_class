@@ -392,6 +392,35 @@ section,footer{width:100%;}
     transition:none;
   }
 }
+   /* EDUCATION / LICENSES 인트로 모션 */
+.js .education h3,
+.js .education p,
+.js .licenses h3,
+.js .licenses p{
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity .7s ease, transform .7s cubic-bezier(.22,.7,.2,1);
+  transition-delay:calc(var(--n,0) * .1s);
+  will-change:opacity,transform;
+}
+.js .education.is-visible h3,
+.js .education.is-visible p,
+.js .licenses.is-visible h3,
+.js .licenses.is-visible p{
+  opacity:1;
+  transform:none;
+}
+
+@media(prefers-reduced-motion:reduce){
+  .js .education h3,
+  .js .education p,
+  .js .licenses h3,
+  .js .licenses p{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+}
 /* WORK 카드 호버 오버레이 */
 .work-hover{
   --mx:50%; --my:50%;
@@ -746,6 +775,23 @@ document.querySelectorAll('.work-image').forEach(function(card){
     if(entries[0].isIntersecting){ show(); io.disconnect(); }
   }, { threshold:0.25 });
   io.observe(right);
+})();
+   /* EDUCATION / LICENSES: 한 줄씩 순서대로 등장 */
+(function(){
+  var blocks = document.querySelectorAll('.education, .licenses');
+  blocks.forEach(function(block){
+    block.querySelectorAll('h3, p').forEach(function(el, i){
+      el.style.setProperty('--n', i);
+    });
+  });
+  function show(el){ el.classList.add('is-visible'); }
+  if(!('IntersectionObserver' in window)){ blocks.forEach(show); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){ show(entry.target); io.unobserve(entry.target); }
+    });
+  }, { threshold:0.3, rootMargin:'0px 0px -8% 0px' });
+  blocks.forEach(function(b){ io.observe(b); });
 })();
 </script>
 </body>
