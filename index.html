@@ -481,7 +481,74 @@ section,footer{width:100%;}
   .skill-row{flex-direction:column;align-items:flex-start;gap:6px}
   .skill-row dt{width:100%;padding-right:0}
 }
+/* TOOL SKILLS 호버 인터랙션 */
+.skill-row{
+  padding-left:clamp(12px,2vw,28px);
+  padding-right:clamp(12px,2vw,28px);
+  transition:background .35s ease;
+  outline:none;
+}
+.skill-row dt,
+.skill-row dd{transition:color .35s ease}
+.skill-row dd{
+  display:flex;
+  flex-direction:column;
+  gap:clamp(8px,1vw,12px);
+}
 
+/* 빈 선(트랙) + 채워지는 선 */
+.meter{display:flex;align-items:center;gap:14px}
+.meter-track{
+  flex:1;
+  height:6px;
+  border-radius:99px;
+  background:#e4e9e9;
+  overflow:hidden;
+  transition:background .35s ease;
+}
+.meter-fill{
+  display:block;
+  width:0;
+  height:100%;
+  border-radius:inherit;
+  background:#3b8b8f;
+  transition:width 1s cubic-bezier(.22,.7,.2,1), background .35s ease;
+}
+.meter-pct{
+  width:3.4em;
+  font-style:normal;
+  font-weight:700;
+  font-size:clamp(12px,1.4vw,16px);
+  text-align:right;
+  opacity:0;
+  transform:translateX(-8px);
+  transition:opacity .5s ease .2s, transform .5s ease .2s;
+}
+
+/* 호버 / 키보드 포커스: 색상 반전 + 선 채우기 */
+.skill-row:hover,
+.skill-row:focus-visible{background:#3a3a3a}
+.skill-row:hover dt,
+.skill-row:hover dd,
+.skill-row:focus-visible dt,
+.skill-row:focus-visible dd{color:#fff}
+.skill-row:hover .meter-track,
+.skill-row:focus-visible .meter-track{background:rgba(255,255,255,.2)}
+.skill-row:hover .meter-fill,
+.skill-row:focus-visible .meter-fill{width:var(--level);background:#7fd0d4}
+.skill-row:hover .meter-pct,
+.skill-row:focus-visible .meter-pct{opacity:1;transform:none}
+
+/* 호버가 없는 기기(모바일/태블릿): 처음부터 채워서 보여주기 */
+@media(hover:none){
+  .meter-fill{width:var(--level)}
+  .meter-pct{opacity:1;transform:none}
+}
+
+/* 움직임 줄이기 설정 */
+@media(prefers-reduced-motion:reduce){
+  .meter-fill,.meter-pct,.skill-row{transition:none}
+}
 /* AI 활용 능력 */
 .ai{
   background:
@@ -683,34 +750,43 @@ section,footer{width:100%;}
   <div class="section-inner skills-inner">
     <h2 class="section-title" id="skills-title">TOOL SKILLS</h2>
     <dl class="skill-table">
-      <div class="skill-row"><dt>InDesign</dt><dd>그리드·페이지 레이아웃 구성, 편집 디자인 및 인쇄물 제작</dd></div>
-      <div class="skill-row"><dt>Illustrator</dt><dd>아이콘·일러스트 제작, 패스파인더 및 벡터 그래픽 작업</dd></div>
-      <div class="skill-row"><dt>Photoshop</dt><dd>이미지 보정, 누끼 및 합성, 상세페이지/비주얼 시안 작업</dd></div>
-      <div class="skill-row"><dt>HTML / CSS / JS</dt><dd>반응형 웹페이지 마크업·스타일링 및 인터랙션/기능 구현 퍼블리싱</dd></div>
-      <div class="skill-row"><dt>Figma</dt><dd>오토레이아웃, 컴포넌트·스타일 관리, 와이어프레임·UI 디자인 및 프로토타이핑</dd></div>
-      <div class="skill-row"><dt>VS Code</dt><dd>코드 작성·수정 및 Git/GitHub 연동을 통한 프로젝트 관리 및 배포</dd></div>
-    </dl>
+  <div class="skill-row" style="--level:70%" tabindex="0">
+    <dt>InDesign</dt>
+    <dd>그리드·페이지 레이아웃 구성, 편집 디자인 및 인쇄물 제작
+      <span class="meter"><span class="meter-track"><span class="meter-fill"></span></span><em class="meter-pct">70%</em></span>
+    </dd>
   </div>
-</section>
-
-<section class="ai" aria-labelledby="ai-title" data-node-id="64:139">
-  <div class="section-inner ai-inner">
-    <h2 class="section-title" id="ai-title">AI 활용 능력</h2>
-    <div class="ai-list">
-      <div class="ai-row ai-row--one">
-        <div class="ai-pill">코드 점검</div>
-        <p>AI가 짠 코드를 그대로 쓰지 않고<br>오류와 중복을 찾아 직접 다듬기</p>
-      </div>
-      <div class="ai-row ai-row--two">
-        <div class="ai-pill">막힘 해소</div>
-        <p>에러 메시지와 상황을 정리해<br>여러 해결 방법을 비교해 선택</p>
-      </div>
-      <div class="ai-row ai-row--three">
-        <div class="ai-pill">개념 학습</div>
-        <p>코드 다듬기 / 디버깅 / 새 문법 익히기</p>
-      </div>
-    </div>
+  <div class="skill-row" style="--level:80%" tabindex="0">
+    <dt>Illustrator</dt>
+    <dd>아이콘·일러스트 제작, 패스파인더 및 벡터 그래픽 작업
+      <span class="meter"><span class="meter-track"><span class="meter-fill"></span></span><em class="meter-pct">80%</em></span>
+    </dd>
   </div>
+  <div class="skill-row" style="--level:85%" tabindex="0">
+    <dt>Photoshop</dt>
+    <dd>이미지 보정, 누끼 및 합성, 상세페이지/비주얼 시안 작업
+      <span class="meter"><span class="meter-track"><span class="meter-fill"></span></span><em class="meter-pct">85%</em></span>
+    </dd>
+  </div>
+  <div class="skill-row" style="--level:75%" tabindex="0">
+    <dt>HTML / CSS / JS</dt>
+    <dd>반응형 웹페이지 마크업·스타일링 및 인터랙션/기능 구현 퍼블리싱
+      <span class="meter"><span class="meter-track"><span class="meter-fill"></span></span><em class="meter-pct">75%</em></span>
+    </dd>
+  </div>
+  <div class="skill-row" style="--level:85%" tabindex="0">
+    <dt>Figma</dt>
+    <dd>오토레이아웃, 컴포넌트·스타일 관리, 와이어프레임·UI 디자인 및 프로토타이핑
+      <span class="meter"><span class="meter-track"><span class="meter-fill"></span></span><em class="meter-pct">85%</em></span>
+    </dd>
+  </div>
+  <div class="skill-row" style="--level:70%" tabindex="0">
+    <dt>VS Code</dt>
+    <dd>코드 작성·수정 및 Git/GitHub 연동을 통한 프로젝트 관리 및 배포
+      <span class="meter"><span class="meter-track"><span class="meter-fill"></span></span><em class="meter-pct">70%</em></span>
+    </dd>
+  </div>
+</dl>
 </section>
 
 <footer class="contact">
