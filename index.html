@@ -78,88 +78,32 @@ section,footer{width:100%;}
   font-weight:750;
   letter-spacing:-.045em;
 }
-
-/* 왼쪽 열(사진→EDUCATION) / 오른쪽 열(서명·소개글→LICENSES) */
-.about-grid{
-  display:grid;
-  grid-template-columns:51.4% 1fr;
-  align-items:start;
-  margin-top:clamp(20px,3.7vw,44px);
-  padding-bottom:clamp(20px,3.5vw,42px);
-}
-
-/* PROFILE 사진 + 뒤 도형 */
-.portrait-wrap{
+.about-profile{
   display:flex;
-  justify-content:center;      /* 왼쪽에 붙이려면 flex-start */
-  padding:6% 0 0;              /* 위로 튀어나온 도형이 제목과 안 겹치게 */
+  align-items:flex-start;
+  gap:2.6%;
+  margin-top:2.5%;
 }
 .portrait{
-  position:relative;
-  width:44%;
-  aspect-ratio:185/238;        /* 피그마 세로 비율 */
+  flex:0 0 27.5%;
+  aspect-ratio:1.13;
+  background:#eaeaea;
 }
-.portrait img{
-  position:relative;
-  z-index:2;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center top;
-  border-radius:13% / 10%;
-  box-shadow:0 6px 16px rgba(0,0,0,.18);
-}
-.shape{
-  position:absolute;
-  width:100%;
-  height:100%;
-  border-radius:13% / 10%;
-  z-index:1;
-}
-.shape--lavender{left:-11%; top:8%;  background:rgba(228,222,255,.65)}
-.shape--yellow  {left:6%;   top:-4%; background:rgba(248,255,205,.85)}
-.shape--pink    {left:23%;  top:-9%; background:rgba(255,224,224,.6)}
-
-.education{
-  margin-top:clamp(40px,6.5vw,78px);
-}
+.profile-copy{flex:1;min-width:0}
 .signature{
-  margin:0 0 clamp(10px,1.6vw,20px);
-  color:#1f2a8c;
-  font-family:'Segoe Script','Segoe Print',cursive;
-  font-size:clamp(18px,2.8vw,33px);
-  line-height:1.2;
+  margin:0 0 2.2%;
+  color:#283456;
+  font-family:'Segoe Script',cursive;
+  font-size:clamp(8px,1.4vw,16px);
+  font-style:italic;
 }
-.intro{
-  max-width:80%;
-  font-size:clamp(8px,1.2vw,14.5px);
-  line-height:1.5;
-  font-weight:400;
-}
-.intro .intro-title{
-  margin-bottom:clamp(8px,1.4vw,17px);
-  font-size:clamp(10px,1.5vw,18px);
-  line-height:1.35;
-  font-weight:650;
-}
-.intro p+p{margin-top:1.2em}
-.licenses{
-  margin-top:clamp(32px,7vw,84px);
-}
-.education,.licenses{
-  font-size:clamp(8px,1.2vw,14.5px);
-  line-height:1.4;
-}
-.education h3,.licenses h3{
-  margin-bottom:clamp(8px,1.4vw,17px);
-  font-size:clamp(11px,1.8vw,21px);
-  line-height:1.2;
-  font-weight:750;
-}
-.education p,.licenses p{
-  margin-bottom:clamp(6px,.75vw,9px);
-  white-space:nowrap;
-}
+.intro{font-size:clamp(5px,1.04vw,12px);line-height:1.45;font-weight:400}
+.intro .intro-title{margin-bottom:1.8%;font-size:clamp(6px,1.3vw,15px);line-height:1.35;font-weight:650}
+.intro p+p{margin-top:2.2%}
+.about-records{display:flex;align-items:flex-start;margin-top:4.3%}
+.education,.licenses{width:50%;font-size:clamp(5px,1.04vw,12px);line-height:1.4}
+.education h3,.licenses h3{margin-bottom:2.2%;font-size:clamp(6px,1.56vw,18px);line-height:1.2;font-weight:750}
+.education p,.licenses p{margin-bottom:1.6%;white-space:nowrap}
 .date{color:#727272}
 
 /* TOOLS : 옆으로 천천히 순환하는 슬라이드 */
@@ -197,49 +141,13 @@ section,footer{width:100%;}
 .work-project{width:79%;display:flex;flex-direction:column}
 .work-project--hans{align-self:flex-start;margin-top:4.5%}
 .work-project--atrix{align-self:flex-end;margin-top:2.4%}
-.work-image{
-  position:relative; /* 호버 오버레이용 */
-  display:block;
-  width:100%;
-  max-width:789px;
-  border-radius:clamp(16px,4.4vw,50px);
-  overflow:hidden;
-  box-shadow:0 2px 15px rgba(0,0,0,.09);
-}
+.work-image{display:block;width:100%;max-width:789px;border-radius:clamp(16px,4.4vw,50px);overflow:hidden;box-shadow:0 2px 15px rgba(0,0,0,.09)}
 .work-image img{width:100%;height:auto;aspect-ratio:789/463;object-fit:contain}
 .caption{margin-top:2.2%;font-size:clamp(5px,1.04vw,12px);line-height:1.35;color:#777}
 .caption h3{margin-bottom:.7%;font-size:clamp(8px,1.9vw,22px);line-height:1.25;font-weight:750;color:#3a3a3a;white-space:nowrap}
 .caption.second{text-align:right}
 .work-image:hover{box-shadow:0 4px 20px rgba(0,0,0,.13)}
 .work a:focus-visible{outline:2px solid #454545;outline-offset:4px}
-
-/* WORK 카드 호버 오버레이 (노란 단색 + 마우스 따라 움직이는 그라데이션) */
-.work-hover{
-  --mx:50%; --my:50%;
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:inherit;
-  opacity:0;
-  transition:opacity .45s ease;
-  pointer-events:none;
-  background:
-    radial-gradient(circle at var(--mx) var(--my), rgba(255,150,90,.95) 0%, rgba(255,190,120,.6) 30%, transparent 65%),
-    linear-gradient(135deg,#ffee4a 0%,#fff7b8 60%,#ffe98a 100%);
-}
-.work-hover span{
-  font-size:clamp(12px,2.2vw,26px);
-  font-weight:700;
-  color:#111113;
-  transform:translateY(10px);
-  transition:transform .45s ease;
-}
-.work-image:hover .work-hover,
-.work-image:focus-visible .work-hover{opacity:1}
-.work-image:hover .work-hover span,
-.work-image:focus-visible .work-hover span{transform:translateY(0)}
 
 /* TOOL SKILLS */
 .skills{
@@ -303,19 +211,9 @@ section,footer{width:100%;}
 @media(max-width:767px){
   .section-inner,.hero-inner{width:calc(100% - 48px)}
   .work-project{width:82%}
+  .about-records{margin-top:3.5%}
   .ai-pill{width:34%}
   .ai-row p{font-size:8px}
-
-  /* ABOUT ME 모바일 */
-  .about-grid{grid-template-columns:1fr;row-gap:28px}
-  .portrait{width:55%}
-  .portrait-wrap{padding-top:10%}
-  .education,.licenses{margin-top:0;font-size:12px}
-  .education h3,.licenses h3{font-size:15px}
-  .education p,.licenses p{white-space:normal}
-  .signature{font-size:22px}
-  .intro{max-width:100%;font-size:12px}
-  .intro .intro-title{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -339,25 +237,9 @@ section,footer{width:100%;}
 <section class="about" aria-labelledby="about-title" data-node-id="64:33">
   <div class="section-inner about-inner">
     <h2 class="section-title" id="about-title">ABOUT ME</h2>
-
-    <div class="about-grid">
-      <div class="about-left">
-        <div class="portrait-wrap">
-          <div class="portrait">
-            <i class="shape shape--lavender"></i>
-            <i class="shape shape--yellow"></i>
-            <i class="shape shape--pink"></i>
-            <img src="img/in.jpg" alt="김정민 증명사진">
-          </div>
-        </div>
-        <div class="education">
-          <h3>EDUCATION</h3>
-          <p><span class="date">2026.08 - 2026.12</span> - AI 활용 웹디자인·웹퍼블리셔 UI/UX 디자인 수료 - 하이미디어아카데미</p>
-          <p><span class="date">2024.03 - 2027.02</span> - 서울신정고등학교 졸업예정</p>
-        </div>
-      </div>
-
-      <div class="about-right">
+    <div class="about-profile">
+      <div class="portrait" aria-label="프로필 이미지 자리"></div>
+      <div class="profile-copy">
         <div class="signature">jeong min kim</div>
         <div class="intro">
           <p class="intro-title">안녕하세요! 서울신정고등학교 웹크리에이터과 김정민 입니다.</p>
@@ -365,17 +247,23 @@ section,footer{width:100%;}
           <p>저는 디자인과 웹 구현뿐만 아니라 콘텐츠 기획과 AI 활용에도 관심이 많아, 아이디어를 다양한 방식으로 시각화하는 과정을 즐깁니다.</p>
           <p>새로운 것을 배우는 것을 좋아하며, 맡은 일에 애정을 가지고 책임감 있게 끝까지 해냅니다. 배우며 쌓은 역량을 작업물에 충분히 담아내고자 합니다.</p>
         </div>
-        <div class="licenses">
-          <h3>LICENSES</h3>
-          <p><span class="date">2024.05</span> - GTQ그래픽기술자격 1급</p>
-          <p><span class="date">2025.07</span> - GTQ일러스트 1급</p>
-          <p><span class="date">2026.05</span> - ITQ 한글엑셀 A등급</p>
-          <p><span class="date">2025.08</span> - ITQ한글파워포인트 A등급</p>
-          <p><span class="date">2026.07</span> - 컴퓨터그래픽기능사</p>
-        </div>
       </div>
     </div>
-
+    <div class="about-records">
+      <div class="education">
+        <h3>EDUCATION</h3>
+        <p><span class="date">2026.08 - 2026.12</span> - AI 활용 웹디자인·웹퍼블리셔 UI/UX 디자인 수료 - 하이미디어아카데미</p>
+        <p><span class="date">2024.03 - 2027.02</span> - 서울신정고등학교 졸업예정</p>
+      </div>
+      <div class="licenses">
+        <h3>LICENSES</h3>
+        <p><span class="date">2024.05</span> - GTQ그래픽기술자격 1급</p>
+        <p><span class="date">2025.07</span> - GTQ일러스트 1급</p>
+        <p><span class="date">2026.05</span> - ITQ 한글엑셀 A등급</p>
+        <p><span class="date">2025.08</span> - ITQ한글파워포인트 A등급</p>
+        <p><span class="date">2026.07</span> - 컴퓨터그래픽기능사</p>
+      </div>
+    </div>
     <div class="tools" aria-label="사용 도구">
       <div class="tools-track">
         <div class="tools-group">
@@ -409,7 +297,6 @@ section,footer{width:100%;}
     <article class="work-project work-project--hans">
       <a class="work-image" href="hans/index.html" id="hans-work" aria-label="한스케이크 상세페이지로 이동">
         <img src="img/work.png" alt="한스케이크 웹사이트 리뉴얼 작업물">
-        <span class="work-hover" aria-hidden="true"><span>한 입에 보는 리뉴얼</span></span>
       </a>
       <div class="caption first">
         <h3>한스케이크 리뉴얼</h3>
@@ -419,7 +306,6 @@ section,footer{width:100%;}
     <article class="work-project work-project--atrix">
       <a class="work-image" href="atrix/index.html" id="atrix-work" aria-label="아트릭스 상세페이지로 이동">
         <img src="img/work2.png" alt="아트릭스 핸드크림 상세페이지 리뉴얼 작업물">
-        <span class="work-hover" aria-hidden="true"><span>한눈에 보는 리뉴얼</span></span>
       </a>
       <div class="caption second">
         <h3>아트릭스 핸드크림 상세페이지 리뉴얼</h3>
@@ -464,38 +350,9 @@ section,footer{width:100%;}
 </section>
 
 <footer class="contact">
-  <h2>더 궁금한 게 있으신가요?</h2>
-  <a href="mailto:your-email@example.com">your-email@example.com</a>
+  <h2>더 궁금한게 있으신가요?</h2>
+  <a href="mailto:kjm080917@gmail.com">kjm080917@gmail.com</a>
 </footer>
 </main>
 </div>
-
-<script>
-/* WORK 카드: 마우스를 따라 움직이는 그라데이션 */
-document.querySelectorAll('.work-image').forEach(function(card){
-  var glow = card.querySelector('.work-hover');
-  if(!glow) return;
-  var tx=50, ty=50, cx=50, cy=50, raf=null;
-
-  function tick(){
-    cx += (tx-cx)*0.12;   /* 숫자가 작을수록 더 천천히 따라옴 */
-    cy += (ty-cy)*0.12;
-    glow.style.setProperty('--mx', cx+'%');
-    glow.style.setProperty('--my', cy+'%');
-    raf = (Math.abs(tx-cx)>0.1 || Math.abs(ty-cy)>0.1) ? requestAnimationFrame(tick) : null;
-  }
-
-  card.addEventListener('mousemove', function(e){
-    var r = card.getBoundingClientRect();
-    tx = (e.clientX-r.left)/r.width*100;
-    ty = (e.clientY-r.top)/r.height*100;
-    if(!raf) raf = requestAnimationFrame(tick);
-  });
-  card.addEventListener('mouseleave', function(){
-    tx=50; ty=50;
-    if(!raf) raf = requestAnimationFrame(tick);
-  });
-});
-</script>
-</body>
-</html>
+</body></html>
