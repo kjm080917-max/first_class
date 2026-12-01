@@ -506,3 +506,66 @@
   .brand-history__copy p{font-size:11px}
   .brand-products__grid{gap:10px}
 }
+
+
+/* 브랜드 소개 이미지 레이아웃 및 캡션 가독성 보정 */
+.brand-page .brand-intro__visual{
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  width:min(880px,calc(100% - 32px)) !important;
+  max-width:880px !important;
+  height:clamp(280px,34vw,440px);
+  margin:clamp(38px,4.5vw,58px) auto 0 !important;
+  padding:0 0 42px;
+  gap:8px;
+}
+.brand-page .brand-intro__visual:before{
+  right:calc((100vw - 100%)/-2);
+  left:calc((100vw - 100%)/-2);
+  height:34%;
+}
+.brand-page .brand-intro__panel{
+  min-width:0;
+  height:78%;
+}
+.brand-page .brand-intro__panel--center{height:100%}
+.brand-page .brand-intro__panel img{
+  width:300%;
+  height:100%;
+  max-width:none;
+  object-fit:cover;
+}
+.brand-page .brand-intro__caption{
+  width:min(100% - 32px,760px);
+  margin:0 auto !important;
+  padding:26px 16px 54px !important;
+  color:#302922 !important;
+  text-align:center;
+}
+.brand-page .brand-intro__caption>span{
+  color:var(--color-brand-orange,#d98b43);
+}
+.brand-page .brand-intro__caption h3{
+  color:#302922;
+}
+.brand-page .brand-intro__caption p{
+  color:#827a73;
+}
+@media(max-width:760px){
+  .brand-page .brand-intro__visual{
+    width:calc(100% - 20px) !important;
+    height:clamp(220px,64vw,320px);
+    margin-top:30px !important;
+    padding-bottom:28px;
+    gap:4px;
+  }
+  .brand-page .brand-intro__visual:before{height:34%}
+  .brand-page .brand-intro__panel{height:76%}
+  .brand-page .brand-intro__panel--center{height:100%}
+  .brand-page .brand-intro__caption{
+    width:100%;
+    padding:22px 12px 42px !important;
+  }
+  .brand-page .brand-intro__caption h3{font-size:16px}
+  .brand-page .brand-intro__caption p{font-size:11px}
+}
