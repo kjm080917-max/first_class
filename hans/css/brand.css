@@ -852,3 +852,39 @@
   transform:translateX(-6px);
 }
 .brand-intro__mont:before{content:none !important}
+
+
+/* 브랜드 스토리: 한 장의 store.png를 4개 패널로 이어서 표시 */
+.brand-intro .brand-intro__gallery{
+  width:900px !important;
+  max-width:none !important;
+  gap:10px !important;
+}
+.brand-intro .brand-intro__panel{
+  flex:0 0 217px !important;
+  width:217px !important;
+  min-width:217px !important;
+  height:506px !important;
+  border-radius:0 !important;
+  background-image:url("../img/store.png") !important;
+  background-repeat:no-repeat !important;
+  background-size:900px 506px !important;
+  background-position-y:0 !important;
+}
+.brand-intro .brand-intro__panel--1{background-position:0px 0px !important}
+.brand-intro .brand-intro__panel--2{background-position:-227px 0px !important}
+.brand-intro .brand-intro__panel--3{background-position:-454px 0px !important}
+.brand-intro .brand-intro__panel--4{background-position:-681px 0px !important}
+
+/* 강조점은 text-emphasis로 단어에만 적용 */
+.brand-intro .brand-intro__emphasis{
+  -webkit-text-emphasis:filled dot;
+  text-emphasis:filled dot;
+  -webkit-text-emphasis-position:over;
+  text-emphasis-position:over;
+}
+.brand-intro .brand-intro__emphasis:before,
+.brand-intro .brand-intro__emphasis--orange:before{
+  content:none !important;
+  display:none !important;
+}
