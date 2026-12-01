@@ -78,33 +78,72 @@ section,footer{width:100%;}
   font-weight:750;
   letter-spacing:-.045em;
 }
-.about-profile{
-  display:flex;
-  align-items:flex-start;
-  gap:2.6%;
-  margin-top:2.5%;
+
+/* 왼쪽 열(사진→EDUCATION) / 오른쪽 열(서명·소개글→LICENSES) */
+.about-grid{
+  display:grid;
+  grid-template-columns:51.4% 1fr;
+  align-items:start;
+  margin-top:clamp(20px,3.7vw,44px);
+  padding-bottom:clamp(20px,3.5vw,42px);
 }
 .portrait{
-  flex:0 0 27.5%;
-  aspect-ratio:1.13;
+  width:53%;
+  aspect-ratio:549/481;
   background:#eaeaea;
 }
-.profile-copy{flex:1;min-width:0}
-.signature{
-  margin:0 0 2.2%;
-  color:#283456;
-  font-family:'Segoe Script',cursive;
-  font-size:clamp(8px,1.4vw,16px);
-  font-style:italic;
+.education{
+  margin-top:clamp(28px,5.5vw,66px);
 }
-.intro{font-size:clamp(5px,1.04vw,12px);line-height:1.45;font-weight:400}
-.intro .intro-title{margin-bottom:1.8%;font-size:clamp(6px,1.3vw,15px);line-height:1.35;font-weight:650}
-.intro p+p{margin-top:2.2%}
-.about-records{display:flex;align-items:flex-start;margin-top:4.3%}
-.education,.licenses{width:50%;font-size:clamp(5px,1.04vw,12px);line-height:1.4}
-.education h3,.licenses h3{margin-bottom:2.2%;font-size:clamp(6px,1.56vw,18px);line-height:1.2;font-weight:750}
-.education p,.licenses p{margin-bottom:1.6%;white-space:nowrap}
+.signature{
+  margin:0 0 clamp(10px,1.6vw,20px);
+  color:#1f2a8c;
+  font-family:'Segoe Script','Segoe Print',cursive;
+  font-size:clamp(18px,2.8vw,33px);
+  line-height:1.2;
+}
+.intro{
+  max-width:80%;
+  font-size:clamp(8px,1.2vw,14.5px);
+  line-height:1.5;
+  font-weight:400;
+}
+.intro .intro-title{
+  margin-bottom:clamp(8px,1.4vw,17px);
+  font-size:clamp(10px,1.5vw,18px);
+  line-height:1.35;
+  font-weight:650;
+}
+.intro p+p{margin-top:1.2em}
+.licenses{
+  margin-top:clamp(32px,7vw,84px);
+}
+.education,.licenses{
+  font-size:clamp(8px,1.2vw,14.5px);
+  line-height:1.4;
+}
+.education h3,.licenses h3{
+  margin-bottom:clamp(8px,1.4vw,17px);
+  font-size:clamp(11px,1.8vw,21px);
+  line-height:1.2;
+  font-weight:750;
+}
+.education p,.licenses p{
+  margin-bottom:clamp(6px,.75vw,9px);
+  white-space:nowrap;
+}
 .date{color:#727272}
+
+@media(max-width:767px){
+  .about-grid{grid-template-columns:1fr;row-gap:28px}
+  .portrait{width:60%}
+  .education,.licenses{margin-top:0;font-size:12px}
+  .education h3,.licenses h3{font-size:15px}
+  .education p,.licenses p{white-space:normal}
+  .signature{font-size:22px}
+  .intro{max-width:100%;font-size:12px}
+  .intro .intro-title{font-size:14px}
+}
 
 /* TOOLS : 옆으로 천천히 순환하는 슬라이드 */
 .tools{
