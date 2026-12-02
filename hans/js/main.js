@@ -208,3 +208,52 @@ if (hansMenuSlider) {
     });
 
 }
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // 스크롤 등장 대상 지정 [선택자, 순서당 딜레이(ms), 순환 개수]
+  [
+    ['.hans-brand__line, .hans-brand__last', 180, 99],
+    ['.hans-special__image', 0, 1],
+    ['.hans-special__more', 0, 1],
+    ['.hans-news__card', 90, 4]
+  ].forEach(function (g) {
+    document.querySelectorAll(g[0]).forEach(function (el, i) {
+      el.classList.add('motion-reveal');
+      el.style.setProperty('--motion-delay', (i % g[2]) * g[1] + 'ms');
+    });
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('motion-visible');
+      io.unobserve(e.target);
+    });
+  }, { threshold: .15 });
+  document.querySelectorAll('.motion-reveal').forEach(function (el) { io.observe(el); });
+
+  // 스크롤 연동 패럴랙스
+  var plx = [
+    ['.hans-special h2', function (p) { return ['translate', ((p - .5) * -80) + 'px 0']; }],
+    ['.hans-special__image', function (p) { return ['rotate', ((p - .5) * 30) + 'deg']; }],
+    ['.hans-menu__background', function (p) { return ['translate', ((p - .5) * 120) + 'px 0']; }]
+  ].map(function (a) { return { el: document.querySelector(a[0]), fn: a[1] }; })
+   .filter(function (o) { return o.el; });
+
+  var ticking = false;
+  function update() {
+    var vh = window.innerHeight;
+    plx.forEach(function (o) {
+      var r = o.el.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      var v = o.fn(p);
+      o.el.style[v[0]] = v[1];
+    });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+})();
