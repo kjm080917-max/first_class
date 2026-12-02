@@ -1523,3 +1523,28 @@ html {
     width: 100%;
   }
 }
+/* ===== 메인 모션 보강 ===== */
+
+/* 히어로 문구: 진입 시 순차 등장 */
+.hero-copy h1 { animation: hero-intro 1s cubic-bezier(.2,.7,.2,1) .3s backwards; }
+.hero-copy p  { animation: hero-intro 1s cubic-bezier(.2,.7,.2,1) .6s backwards; }
+@keyframes hero-intro { from { opacity: 0; transform: translateY(28px); } }
+
+/* 브랜드 섹션: 케이크·마카롱 둥둥 */
+.hans-brand__image--cake     { animation: float-y 5s ease-in-out infinite; }
+.hans-brand__image--macaron  { animation: float-y 4s ease-in-out -1.5s infinite; }
+@keyframes float-y { 50% { translate: 0 -14px; } }
+
+/* 인스타그램 카드: 호버 시 아이콘 기울이며 확대 */
+.hans-news__instagram:hover > img { transform: rotate(-8deg) scale(1.12); }
+
+/* 흐르는 띠 */
+.hans-marquee { overflow: hidden; padding: 22px 0; color: var(--color-white); background: var(--color-brand-orange); }
+.hans-marquee__track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+.hans-marquee__track span { flex: 0 0 auto; padding-right: .6em; font-size: clamp(28px, 4vw, 64px); font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.hans-marquee:hover .hans-marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy h1, .hero-copy p, .hans-marquee__track { animation: none; }
+}
