@@ -74,6 +74,31 @@
   var makeImg=function(src){return '<img src="'+src+'" alt="" onerror="this.remove()">';};
   var detail=function(id){return 'menu-detail.html?item='+id;};
   $('mnXmasGrid').innerHTML=xmas.map(function(p){return '<a class="mn-xmas__card" href="'+detail(p.id)+'"><div class="mn-xmas__image">'+makeImg(p.img)+'<span class="mn-xmas__badge">NEW</span></div><div class="mn-xmas__copy"><small>시즌</small><h3>'+p.name+'</h3><p>'+p.en+'</p></div></a>';}).join('');
+  // 크리스마스 카드 인트로 + 3D 틸트
+var xmasCards=document.querySelectorAll('.mn-xmas__card');
+var xmasIO=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(!e.isIntersecting)return;
+    var card=e.target;
+    card.classList.add('is-visible');
+    xmasIO.unobserve(card);
+    // 인트로가 끝나면 틸트가 부드럽게 먹도록 전환값 교체
+    setTimeout(function(){card.classList.add('is-ready');}, 700+ (card.style.getPropertyValue('--i')*120));
+  });
+},{threshold:.2});
+xmasCards.forEach(function(c,i){c.style.setProperty('--i',i);xmasIO.observe(c);});
+
+if(matchMedia('(hover:hover)').matches){
+  xmasCards.forEach(function(c){
+    c.addEventListener('mousemove',function(e){
+      if(!c.classList.contains('is-ready'))return;
+      var r=c.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform='perspective(800px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateY(-6px)';
+    });
+    c.addEventListener('mouseleave',function(){c.style.transform='';});
+  });
+}
   var categories=[['all','전체'],['cake','케이크'],['dessert','디저트'],['gift','선물세트']];
   $('mnTabs').innerHTML=categories.map(function(c,i){return '<button type="button" class="mn-tab'+(i===0?' is-active':'')+'" data-category="'+c[0]+'">'+c[1]+'</button>';}).join('');
   var expanded=false;
