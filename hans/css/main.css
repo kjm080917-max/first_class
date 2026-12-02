@@ -1548,3 +1548,32 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .hero-copy h1, .hero-copy p, .hans-marquee__track { animation: none; }
 }
+
+
+/* 두 번째 메뉴 그룹: 세 제품의 이미지 영역과 기준선을 통일 */
+.hans-menu__card--second {
+    padding-top: 30px;
+}
+.hans-menu__image--second,
+.hans-menu__image--second.hans-menu__image--chocolate,
+.hans-menu__image--second.hans-menu__image--almond {
+    width: 100%;
+    max-width: 364px;
+    height: 346px;
+    margin: 0 0 35px;
+    background: transparent;
+}
+.hans-menu__image--second img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+@media (max-width: 1024px) {
+    .hans-menu__image--second,
+    .hans-menu__image--second.hans-menu__image--chocolate,
+    .hans-menu__image--second.hans-menu__image--almond {
+        width: min(100%, 340px);
+        height: 300px;
+        margin: 0 0 24px;
+    }
+}
