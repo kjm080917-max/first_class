@@ -393,3 +393,33 @@
   .mn-xmas__image img,.mn-xmas__image::after{transition:none;}
   .mn-xmas__card:hover .mn-xmas__badge{animation:none;}
 }
+/* ===== 히어로 모션 ===== */
+.hero-sec{position:relative; overflow:hidden;}
+.menu-hero-image{animation:heroZoom 2.4s cubic-bezier(.2,.8,.2,1) backwards;}
+@keyframes heroZoom{
+  from{transform:scale(1.15); filter:brightness(.8);}
+  to{transform:scale(1); filter:brightness(1);}
+}
+.hero-copy h1,.hero-copy p{animation:heroUp .9s cubic-bezier(.2,.8,.2,1) backwards;}
+.hero-copy h1{animation-delay:.5s;}
+.hero-copy p{animation-delay:.8s;}
+@keyframes heroUp{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:none;}
+}
+
+/* 눈 */
+.hero-snow{position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:1;}
+.hero-snow i{
+  position:absolute; top:-5%; border-radius:50%; background:#fff;
+  animation:snowFall linear infinite;
+}
+@keyframes snowFall{
+  from{top:-5%; transform:translateX(0);}
+  to{top:105%; transform:translateX(var(--dx));}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .menu-hero-image,.hero-copy h1,.hero-copy p{animation:none;}
+  .hero-snow{display:none;}
+}
