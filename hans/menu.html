@@ -99,6 +99,18 @@ if(matchMedia('(hover:hover)').matches){
     c.addEventListener('mouseleave',function(){c.style.transform='';});
   });
 }
+  // 히어로 눈 내림
+var heroSec=document.querySelector('.hero-sec');
+if(heroSec && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+  var snow=document.createElement('div');
+  snow.className='hero-snow';
+  for(var s=0;s<28;s++){
+    var flake=document.createElement('i'), size=3+Math.random()*5;
+    flake.style.cssText='left:'+(Math.random()*100)+'%;width:'+size+'px;height:'+size+'px;opacity:'+(.4+Math.random()*.5)+';animation-duration:'+(6+Math.random()*8)+'s;animation-delay:-'+(Math.random()*10)+'s;--dx:'+(Math.random()*60-30)+'px';
+    snow.appendChild(flake);
+  }
+  heroSec.appendChild(snow);
+}
   var categories=[['all','전체'],['cake','케이크'],['dessert','디저트'],['gift','선물세트']];
   $('mnTabs').innerHTML=categories.map(function(c,i){return '<button type="button" class="mn-tab'+(i===0?' is-active':'')+'" data-category="'+c[0]+'">'+c[1]+'</button>';}).join('');
   var expanded=false;
