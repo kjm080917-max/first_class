@@ -41,8 +41,8 @@
   .sp-link{display:inline-flex;align-items:center;gap:10px;margin-top:32px;padding-bottom:6px;border-bottom:1px solid #292522;color:#292522;font-size:15px;font-weight:700;text-decoration:none;transition:gap .3s ease,color .3s ease,border-color .3s ease}
   .sp-link:hover{gap:16px;color:var(--color-brand-orange,#ff552e);border-color:currentColor}
   .sp-intro__img{position:relative}
-  .sp-intro__img:before{position:absolute;z-index:0;top:-18px;right:-18px;bottom:18px;left:18px;border-radius:20px;background:#f6e4dc;content:""}
-  .sp-intro__img img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:5/4;border-radius:20px;object-fit:cover}
+  .sp-intro__img:before{position:absolute;z-index:0;inset:0;border-radius:20px;background:#f6e4dc url("img/s02.png") center/cover no-repeat;content:""}
+  .sp-intro__img img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:5/4;border-radius:20px;object-fit:cover;opacity:0}
 
   /* 카드 */
   .sp-types{padding:clamp(64px,8vw,104px) 0;background:#f8f6f3}
@@ -85,7 +85,7 @@
     .sp-intro{grid-template-columns:1fr;gap:44px;text-align:center}
     .sp-intro__text p br{display:none}
     .sp-intro__img{max-width:520px;margin:0 auto;width:calc(100% - 18px)}
-    .sp-intro__img:before{top:-12px;right:-12px;bottom:12px;left:12px}
+    
     .sp-types__grid{grid-template-columns:1fr}
     .sp-types__grid .sp-card:last-child{grid-column:auto}
     .sp-types__grid .sp-card:last-child .sp-card__img{aspect-ratio:1/1}
