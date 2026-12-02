@@ -120,9 +120,9 @@ if(heroSec && !matchMedia('(prefers-reduced-motion:reduce)').matches){
     button.classList.toggle('is-active',button.dataset.category===active);
   });
   function renderProducts(){
-    var shown=active==='all'?(expanded?products:products.slice(0,3)):products.filter(function(p){return p.cat===active;});
+    var shown=active==='all'?(expanded?products:products.slice(0,4)):products.filter(function(p){return p.cat===active;});
     $('mnProductGrid').innerHTML=shown.map(function(p){return '<a class="mn-product" href="'+detail(p.id)+'" data-category="'+p.cat+'"><div class="mn-product__image">'+makeImg(p.img)+'</div><div class="mn-product__copy"><small>'+p.label+'</small><h3>'+p.name+'</h3><p>'+p.desc+'</p></div></a>';}).join('');
-    $('mnMore').hidden=active!=='all'||products.length<=3;
+    $('mnMore').hidden=active!=='all'||products.length<=4;
     $('mnMore').innerHTML=expanded?'메뉴 접기 <span>－</span>':'메뉴 더보기 <span>＋</span>';
   }
   $('mnTabs').addEventListener('click',function(e){
