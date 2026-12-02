@@ -84,7 +84,7 @@
       const statusText = event.status === "ongoing" ? "진행중인 이벤트" : "종료된 이벤트";
       const statusClass = event.status === "ongoing" ? "is-ongoing" : "is-ended";
       return `
-        <a class="event-card" href="${event.id === "event-02" ? "https://www.instagram.com/hanscake_korea/" : `event-detail.html?id=${encodeURIComponent(event.id)}`}" ${event.id === "event-02" ? 'target="_blank" rel="noopener noreferrer"' : ""}>
+        <a class="event-card" href="https://www.instagram.com/hanscake_korea/" target="_blank" rel="noopener noreferrer">
           <div class="event-card__image">
             <span class="event-card__placeholder">이미지 등록 예정</span>
             <img src="${event.image}" alt="${event.title}" loading="lazy">
