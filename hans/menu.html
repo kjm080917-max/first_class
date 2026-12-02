@@ -24,7 +24,7 @@
       <button class="site-header__toggle" type="button" aria-label="메뉴 열기" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button>
     </div></div>
     <div class="site-mega" aria-label="전체 메뉴"><div class="site-mega__inner">
-      <div class="site-mega__column"><a href="menu.html">전체메뉴</a><a href="menu.html">신메뉴</a><a href="menu.html">케이크</a><a href="menu.html">디저트</a><a href="menu.html">선물세트</a></div>
+      <div class="site-mega__column"><a href="menu.html?category=all#mn-products">전체메뉴</a><a href="menu.html?category=all#mn-products">신메뉴</a><a href="menu.html?category=cake#mn-products">케이크</a><a href="menu.html?category=dessert#mn-products">디저트</a><a href="menu.html?category=gift#mn-products">선물세트</a></div>
       <div class="site-mega__column"><a href="store.html">매장찾기</a></div>
       <div class="site-mega__column"><a href="brand.html">한스소개</a><a href="brand.html#brand-history">한스이야기</a></div>
       <div class="site-mega__column"><a href="event.html">이벤트</a></div>
@@ -45,7 +45,7 @@
     <div class="mn__heading"><small>한스 크리스마스</small><h2>연말의 달콤한 순간, <em>한스와 함께</em></h2><p>소중한 사람들과 함께하는 연말, 한스케이크의 크리스마스 케이크로 특별한 순간을 만들어보세요.</p></div>
     <div class="mn-xmas__grid" id="mnXmasGrid"></div>
   </div></section>
-  <section class="mn__section mn-products"><div class="mn__inner">
+  <section class="mn__section mn-products" id="mn-products"><div class="mn__inner">
     <div class="mn__heading"><small>한스 전체 메뉴</small><h2>한스 <em>전체 메뉴</em></h2><p>취향에 맞는 달콤한 메뉴를 골라보세요.</p></div>
     <div class="mn-tabs" id="mnTabs" role="group" aria-label="메뉴 카테고리"></div>
     <div class="mn-product-grid" id="mnProductGrid"></div>
@@ -76,7 +76,12 @@
   $('mnXmasGrid').innerHTML=xmas.map(function(p){return '<a class="mn-xmas__card" href="'+detail(p.id)+'"><div class="mn-xmas__image">'+makeImg(p.img)+'<span class="mn-xmas__badge">NEW</span></div><div class="mn-xmas__copy"><small>시즌</small><h3>'+p.name+'</h3><p>'+p.en+'</p></div></a>';}).join('');
   var categories=[['all','전체'],['cake','케이크'],['dessert','디저트'],['gift','선물세트']];
   $('mnTabs').innerHTML=categories.map(function(c,i){return '<button type="button" class="mn-tab'+(i===0?' is-active':'')+'" data-category="'+c[0]+'">'+c[1]+'</button>';}).join('');
-  var expanded=false,active='all';
+  var expanded=false;
+  var requestedCategory=new URLSearchParams(window.location.search).get('category');
+  var active=categories.some(function(c){return c[0]===requestedCategory;})?requestedCategory:'all';
+  $('mnTabs').querySelectorAll('.mn-tab').forEach(function(button){
+    button.classList.toggle('is-active',button.dataset.category===active);
+  });
   function renderProducts(){
     var shown=active==='all'?(expanded?products:products.slice(0,3)):products.filter(function(p){return p.cat===active;});
     $('mnProductGrid').innerHTML=shown.map(function(p){return '<a class="mn-product" href="'+detail(p.id)+'" data-category="'+p.cat+'"><div class="mn-product__image">'+makeImg(p.img)+'</div><div class="mn-product__copy"><small>'+p.label+'</small><h3>'+p.name+'</h3><p>'+p.desc+'</p></div></a>';}).join('');
