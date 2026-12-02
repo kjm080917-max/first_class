@@ -1,123 +1,257 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="한스케이크 스페셜 케이크를 소개합니다.">
-<title>스페셜 케이크 | 한스케이크</title>
-<link rel="stylesheet" href="../css/default.css">
-<link rel="stylesheet" href="../font/css/pretendardvariable.css">
-<link rel="stylesheet" href="css/main.css">
-<link rel="stylesheet" href="css/special.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="한스케이크 스페셜 케이크를 소개합니다.">
+  <title>스페셜 케이크 | 한스케이크</title>
+  <link rel="stylesheet" href="../css/default.css">
+  <link rel="stylesheet" href="../font/css/pretendardvariable.css">
+  <link rel="stylesheet" href="css/main.css">
+
+  <style>
+  /* ===== 서브페이지 히어로 (다른 서브페이지와 같은 크기) ===== */
+  :root{--sub-hero-h:clamp(480px,38vw,560px);--sub-hero-mt:90px}
+  @keyframes subHeroZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+  @keyframes subHeroUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .sub-hero{position:relative;width:100%;height:var(--sub-hero-h);margin-top:var(--sub-hero-mt);overflow:hidden;background:#d8d1c9}
+  .sub-hero__img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;animation:subHeroZoom 1.8s cubic-bezier(.2,.7,.2,1) both}
+  .sub-hero:after{position:absolute;z-index:1;inset:0;content:"";pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0) 60%)}
+  .sub-hero__copy{position:absolute;z-index:2;bottom:64px;left:50%;width:min(90%,1200px);color:#fff;text-align:center;text-shadow:0 0 18px rgba(0,0,0,.2);transform:translateX(-50%)}
+  .sub-hero__copy h1{margin:0;font-size:clamp(40px,5vw,72px);font-weight:800;line-height:1;letter-spacing:.01em;animation:subHeroUp .9s cubic-bezier(.2,.7,.2,1) .25s both}
+  .sub-hero__copy p{margin:16px 0 0;font-size:clamp(15px,1.4vw,20px);font-weight:700;line-height:1.5;animation:subHeroUp .9s cubic-bezier(.2,.7,.2,1) .45s both}
+  @media(max-width:1024px){:root{--sub-hero-mt:60px}}
+  @media(max-width:600px){:root{--sub-hero-h:440px}.sub-hero__copy{bottom:48px}.sub-hero__copy p{font-size:14px}}
+
+  /* ===== 스페셜 케이크 본문 ===== */
+  .sp-page{width:100%;overflow:hidden;background:#fff;color:#292522;font-family:"Pretendard Variable",Pretendard,sans-serif}
+  .sp-page *{box-sizing:border-box;font-family:inherit}
+  .sp-wrap{width:calc(100% - 48px);max-width:1120px;margin:0 auto}
+  .sp-page h2{margin:0;font-size:clamp(26px,3vw,40px);font-weight:800;line-height:1.3;letter-spacing:-.045em;word-break:keep-all}
+  .sp-page h2 em{font-style:normal;color:var(--color-brand-orange,#ff552e)}
+  .sp-head{max-width:720px;margin:0 auto;text-align:center}
+  .sp-head p{margin:14px 0 0;color:#89837e;font-size:15px;line-height:1.8}
+  .sp-page [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+  .sp-page [data-reveal].is-visible{opacity:1;transform:none}
+
+  /* 소개 */
+  .sp-intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(40px,6vw,88px);padding:clamp(72px,9vw,128px) 0}
+  .sp-intro__text h2{font-size:clamp(30px,3.6vw,48px)}
+  .sp-intro__text p{margin:24px 0 0;color:#6f6862;font-size:clamp(15px,1.3vw,17px);line-height:1.95;word-break:keep-all}
+  .sp-link{display:inline-flex;align-items:center;gap:10px;margin-top:32px;padding-bottom:6px;border-bottom:1px solid #292522;color:#292522;font-size:15px;font-weight:700;text-decoration:none;transition:gap .3s ease,color .3s ease,border-color .3s ease}
+  .sp-link:hover{gap:16px;color:var(--color-brand-orange,#ff552e);border-color:currentColor}
+  .sp-intro__img{position:relative}
+  .sp-intro__img:before{position:absolute;z-index:0;top:-18px;right:-18px;bottom:18px;left:18px;border-radius:20px;background:#f6e4dc;content:""}
+  .sp-intro__img img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:5/4;border-radius:20px;object-fit:cover}
+
+  /* 카드 */
+  .sp-types{padding:clamp(64px,8vw,104px) 0;background:#f8f6f3}
+  .sp-types__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(36px,4.5vw,56px)}
+  .sp-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid #eee9e4;border-radius:16px;background:#fff;color:inherit;text-decoration:none;transition:transform .3s ease,box-shadow .3s ease,opacity .8s ease}
+  .sp-card:hover{transform:translateY(-8px);box-shadow:0 18px 36px rgba(45,34,24,.1)}
+  .sp-card__img{display:block;aspect-ratio:1/1;overflow:hidden;background:#f2ede7}
+  .sp-card__img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .sp-card:hover .sp-card__img img{transform:scale(1.07)}
+  .sp-card__body{display:block;padding:22px 64px 26px 24px}
+  .sp-card__body strong{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em}
+  .sp-card__body span{display:block;margin-top:8px;color:#8c8580;font-size:13px;line-height:1.7;word-break:keep-all}
+  .sp-card__arrow{position:absolute;right:20px;bottom:24px;display:grid;place-items:center;width:40px;height:40px;border:1px solid #e3dcd5;border-radius:50%;font-style:normal;font-size:16px;transition:background .3s ease,color .3s ease,border-color .3s ease,transform .3s ease}
+  .sp-card:hover .sp-card__arrow{border-color:var(--color-brand-orange,#ff552e);background:var(--color-brand-orange,#ff552e);color:#fff;transform:rotate(45deg)}
+
+  /* 주문 단계 */
+  .sp-order{padding:clamp(72px,9vw,120px) 0}
+  .sp-steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:clamp(40px,5vw,64px) 0 0;padding:0;list-style:none}
+  .sp-steps:before{position:absolute;top:17px;right:16%;left:16%;border-top:1px dashed #d9cfc6;content:""}
+  .sp-steps li{position:relative;padding:0 8px;text-align:center}
+  .sp-steps__no{position:relative;z-index:1;display:inline-block;margin:0 auto 22px;padding:9px 20px;border-radius:999px;background:var(--color-brand-orange,#ff552e);color:#fff;font-size:14px;font-weight:800;letter-spacing:.06em;box-shadow:0 0 0 8px #fff}
+  .sp-steps h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em;word-break:keep-all}
+  .sp-steps p{margin:10px auto 0;max-width:260px;color:#8c8580;font-size:14px;line-height:1.8;word-break:keep-all}
+
+  /* CTA */
+  .sp-cta{padding:clamp(56px,7vw,88px) 24px;background:var(--color-brand-orange,#ff552e);color:#fff;text-align:center}
+  .sp-cta h2{font-size:clamp(24px,2.8vw,36px)}
+  .sp-cta p{margin:12px 0 0;font-size:15px;opacity:.92}
+  .sp-cta a{display:inline-block;margin-top:28px;padding:15px 40px;border-radius:999px;background:#fff;color:var(--color-brand-orange,#ff552e);font-size:15px;font-weight:800;text-decoration:none;transition:transform .3s ease,box-shadow .3s ease}
+  .sp-cta a:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+
+  /* 반응형 */
+  @media(max-width:1024px){
+    .sp-types__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sp-types__grid .sp-card:last-child{grid-column:1/-1}
+    .sp-types__grid .sp-card:last-child .sp-card__img{aspect-ratio:16/9}
+  }
+  @media(max-width:760px){
+    .sp-wrap{width:calc(100% - 36px)}
+    .sp-intro{grid-template-columns:1fr;gap:44px;text-align:center}
+    .sp-intro__text p br{display:none}
+    .sp-intro__img{max-width:520px;margin:0 auto;width:calc(100% - 18px)}
+    .sp-intro__img:before{top:-12px;right:-12px;bottom:12px;left:12px}
+    .sp-types__grid{grid-template-columns:1fr}
+    .sp-types__grid .sp-card:last-child{grid-column:auto}
+    .sp-types__grid .sp-card:last-child .sp-card__img{aspect-ratio:1/1}
+    .sp-card__img{aspect-ratio:4/3}
+    .sp-steps{grid-template-columns:1fr;gap:36px}
+    .sp-steps:before{top:17px;bottom:32px;right:auto;left:50%;border-top:0;border-left:1px dashed #d9cfc6}
+    .sp-steps li{background:#fff;padding:4px 8px}
+    .sp-head p{font-size:14px}
+  }
+  @media(max-width:380px){.sp-card__body{padding:18px 56px 22px 18px}}
+  @media(prefers-reduced-motion:reduce){
+    .sub-hero__img,.sub-hero__copy h1,.sub-hero__copy p{animation:none}
+    .sp-page [data-reveal]{opacity:1;transform:none;transition:none}
+    .sp-card,.sp-card__img img,.sp-card__arrow{transition:none}
+  }
+  </style>
 </head>
 <body>
 <div id="wrap">
-<header class="site-header">
-            <div class="site-header__bar">
-                <div class="site-header__inner">
-                    <a class="site-header__logo" href="index.html">
-                        <img src="/first_class/hans/img/logo.png" alt="HANS 케이크 로고">
-                    </a>
 
-                    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
-                        <a href="menu.html">MENU</a>
-                        <a href="store.html">STORE</a>
-                        <a href="brand.html">HANS STORY</a>
-                        <a href="event.html">EVENT</a>
-                        <a href="./special.html">SPECIAL</a>
-                    </nav>
-
-                    <div class="site-header__links">
-                        <a href="store.html">매장찾기</a>
-                        <a href="franchise.html">가맹문의</a></div>
-
-                    <button class="site-header__toggle" type="button" aria-label="메뉴 열기" aria-controls="site-nav" aria-expanded="false">
-                        <span></span><span></span><span></span>
-                    </button>
-                </div>
-            </div>
-            <div class="site-mega" aria-label="전체 메뉴">
-                <div class="site-mega__inner">
-                    <div class="site-mega__column">
-                        <a href="menu.html">전체메뉴</a>
-                        <a href="menu.html">신메뉴</a>
-                        <a href="menu.html">케이크</a>
-                        <a href="menu.html">디저트</a>
-                        <a href="menu.html">선물세트</a>
-                    </div>
-                    <div class="site-mega__column"><a href="store.html">매장찾기</a></div>
-                    <div class="site-mega__column">
-                        <a href="brand.html">한스소개</a>
-                        <a href="brand.html#brand-history">한스이야기</a>
-                    </div>
-                    <div class="site-mega__column"><a href="event.html">공지사항</a></div>
-                    <div class="site-mega__column"><a href="special.html">스페셜케이크 안내</a></div>
-                </div>
-            </div>
-        </header>
-
-<main class="special-page">
-<section class="sp-hero" id="top">
-<div class="sp-hero__image"><img src="img/hero_06.png" alt="한스 스페셜 케이크"></div>
-<div class="sp-hero__copy">
-<p class="sp-hero__eyebrow">소중한 순간을 위한 케이크</p>
-<h1>특별한 날,<br><em>한 조각의 행복</em></h1>
-<p class="sp-hero__description">축하와 감사의 마음을 담아<br>오래 기억하고 싶은 순간을 더욱 달콤하게 만들어보세요.</p>
-
-</div>
-</section>
-
-<section class="sp-intro">
-<div class="sp-intro__heading"><span class="sp-deco-line"></span><h2>마음을 전하는<br>가장 달콤한 방법</h2></div>
-<div class="sp-intro__text"><p>평범한 하루도 특별한 기념일도</p><p>함께하는 사람과 순간에 어울리는 케이크.<br>한스의 스페셜 케이크로 소중한 마음을 전해보세요.</p></div>
-</section>
-
-<section class="sp-collection" id="sp-collection">
-<div class="sp-section-title"><div><p>한스 스페셜 케이크</p><h2>오늘의 순간에 어울리는<br><em>케이크를 만나보세요.</em></h2></div><span>소중한 날에 어울리는 케이크를 골라보세요.</span></div>
-<div class="sp-cards">
-<article class="sp-card sp-card--season"><div class="sp-card__image"><img src="img/sp_cake06.png" alt="시즌 케이크"></div><div class="sp-card__body"><div><h3>시즌 케이크</h3><p>계절마다 찾아오는 특별한 맛과 분위기</p></div><span class="sp-card__arrow" aria-hidden="true">↗</span></div></article>
-<div class="sp-card__side">
-<article class="sp-card sp-card--celebrate"><div class="sp-card__image"><img src="img/sp_cake07.png" alt="축하 케이크"></div><div class="sp-card__body"><div><h3>축하 케이크</h3><p>기쁜 날, 마음을 전하는 달콤한 선택</p></div><span class="sp-card__arrow" aria-hidden="true">↗</span></div></article>
-<article class="sp-card sp-card--design"><div class="sp-card__image"><img src="img/sp_cake08.png" alt="디자인 케이크"></div><div class="sp-card__body"><div><h3>디자인 케이크</h3><p>기억에 남을 순간을 위한 특별한 디자인</p></div><span class="sp-card__arrow" aria-hidden="true">↗</span></div></article>
-</div>
-</div>
-</section>
-
-<section class="sp-order">
-<div class="sp-order__photo"><img src="img/sp_cake07.png" alt="소중한 날을 위한 케이크"></div>
-<div class="sp-order__content"><p class="sp-order__eyebrow">주문 안내</p><h2>원하는 케이크를<br><em>만나는 세 가지 단계</em></h2>
-<ol><li><div><h3>케이크 고르기</h3><p>원하는 케이크 종류와 디자인을 살펴보세요.</p></div></li><li><div><h3>가까운 매장에 문의하기</h3><p>매장별 판매 여부와 수령 가능한 날짜를 확인하세요.</p></div></li><li><div><h3>주문하고 픽업하기</h3><p>매장 안내에 따라 주문을 완료한 뒤 방문해 주세요.</p></div></li></ol>
-
-</div>
-</section>
-
-
-</main>
-
-<footer class="site-footer">
-  <div class="site-footer__inner">
-    <div class="site-footer__company">
-      <a class="site-footer__logo" href="index.html" aria-label="HANS 홈">
-        <img src="img/footer.png" alt="HANS CAKE">
-      </a>
-      <div class="site-footer__info">
-        <p>케이크로 전하는 특별한 순간, 한스</p>
-        <p>제품 및 매장 정보는 한스케이크 공식 홈페이지에서 확인하실 수 있습니다.</p>
-        <p>한스케이크 브랜드 및 매장 안내</p>
-        <p class="site-footer__copyright">© 한스케이크. All rights reserved.</p>
+  <header class="site-header">
+    <div class="site-header__bar">
+      <div class="site-header__inner">
+        <a class="site-header__logo" href="index.html"><img src="/first_class/hans/img/logo.png" alt="HANS 케이크 로고"></a>
+        <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+          <a href="menu.html">메뉴</a><a href="store.html">매장찾기</a><a href="brand.html">한스소개</a><a href="event.html">이벤트</a><a class="is-current" href="special.html">스페셜 케이크</a>
+        </nav>
+        <div class="site-header__links"><a href="store.html">매장찾기</a><a href="franchise.html">가맹문의</a></div>
+        <button class="site-header__toggle" type="button" aria-label="메뉴 열기" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </div>
-    <nav class="site-footer__nav" aria-label="Footer navigation">
-      <a href="menu.html">Menu</a>
-      <a href="store.html">Store</a>
-      <a href="brand.html">Hans Story</a>
-      <a href="event.html">Event</a>
-      <a class="is-current" aria-current="page" href="special.html">Special</a>
-      <a class="site-footer__privacy" href="#">개인정보처리방침</a>
-    </nav>
-  </div>
-</footer></div>
-<button class="to-top" type="button" aria-label="맨 위로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    <div class="site-mega" aria-label="전체 메뉴"><div class="site-mega__inner">
+      <div class="site-mega__column"><a href="menu.html">전체메뉴</a><a href="menu.html">신메뉴</a><a href="menu.html">케이크</a><a href="menu.html">디저트</a><a href="menu.html">선물세트</a></div>
+      <div class="site-mega__column"><a href="store.html">매장찾기</a></div>
+      <div class="site-mega__column"><a href="brand.html">한스소개</a><a href="brand.html#brand-history">한스이야기</a></div>
+      <div class="site-mega__column"><a href="event.html">이벤트</a></div>
+      <div class="site-mega__column"><a href="special.html">스페셜케이크 안내</a></div>
+    </div></div>
+  </header>
+
+  <main class="sp-page">
+
+    <section class="sub-hero">
+      <img class="sub-hero__img" src="img/hero_06.png" alt="한스 스페셜 케이크" fetchpriority="high">
+      <div class="sub-hero__copy">
+        <h1>SPECIAL CAKE</h1>
+        <p>소중한 순간을 위한 케이크</p>
+      </div>
+    </section>
+
+    <section class="sp-intro sp-wrap">
+      <div class="sp-intro__text" data-reveal>
+        <h2>특별한 날,<br><em>한 조각의 행복</em></h2>
+        <p>평범한 하루도 특별한 기념일도,<br>함께하는 사람과 순간에 어울리는 케이크.<br>한스의 스페셜 케이크로 소중한 마음을 전해보세요.</p>
+        <a class="sp-link" href="store.html">가까운 매장 찾기 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="sp-intro__img" data-reveal style="--reveal-delay:150ms">
+        <img src="img/sp_cake.png" alt="한스 스페셜 케이크" loading="lazy">
+      </div>
+    </section>
+
+    <section class="sp-types">
+      <div class="sp-wrap">
+        <header class="sp-head" data-reveal>
+          <h2>오늘의 순간에 어울리는 <em>케이크를 만나보세요</em></h2>
+          <p>소중한 날에 어울리는 케이크를 골라보세요.</p>
+        </header>
+        <div class="sp-types__grid">
+          <a class="sp-card" href="menu.html" data-reveal>
+            <span class="sp-card__img"><img src="img/sp_cake06.png" alt="시즌 케이크" loading="lazy"></span>
+            <span class="sp-card__body"><strong>시즌 케이크</strong><span>계절마다 찾아오는 특별한 맛과 분위기</span></span>
+            <i class="sp-card__arrow" aria-hidden="true">↗</i>
+          </a>
+          <a class="sp-card" href="menu.html" data-reveal style="--reveal-delay:120ms">
+            <span class="sp-card__img"><img src="img/sp_cake07.png" alt="축하 케이크" loading="lazy"></span>
+            <span class="sp-card__body"><strong>축하 케이크</strong><span>기쁜 날, 마음을 전하는 달콤한 선택</span></span>
+            <i class="sp-card__arrow" aria-hidden="true">↗</i>
+          </a>
+          <a class="sp-card" href="menu.html" data-reveal style="--reveal-delay:240ms">
+            <span class="sp-card__img"><img src="img/sp_cake08.png" alt="디자인 케이크" loading="lazy"></span>
+            <span class="sp-card__body"><strong>디자인 케이크</strong><span>기억에 남을 순간을 위한 특별한 디자인</span></span>
+            <i class="sp-card__arrow" aria-hidden="true">↗</i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sp-order">
+      <div class="sp-wrap">
+        <header class="sp-head" data-reveal>
+          <h2>원하는 케이크를 <em>만나는 세 가지 단계</em></h2>
+        </header>
+        <ol class="sp-steps">
+          <li data-reveal>
+            <span class="sp-steps__no">STEP.1</span>
+            <h3>케이크 고르기</h3>
+            <p>원하는 케이크 종류와 디자인을 살펴보세요.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:120ms">
+            <span class="sp-steps__no">STEP.2</span>
+            <h3>가까운 매장에 문의하기</h3>
+            <p>매장별 판매 여부와 수령 가능한 날짜를 확인하세요.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:240ms">
+            <span class="sp-steps__no">STEP.3</span>
+            <h3>주문하고 픽업하기</h3>
+            <p>매장 안내에 따라 주문을 완료한 뒤 방문해 주세요.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sp-cta" data-reveal>
+      <h2>달콤한 케이크가 필요할 때</h2>
+      <p>내 주변 한스 매장을 확인해 보세요.</p>
+      <a href="store.html">매장 찾기</a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__company">
+        <a class="site-footer__logo" href="index.html" aria-label="HANS 홈"><img src="img/footer.png" alt="HANS CAKE"></a>
+        <div class="site-footer__info">
+          <p>케이크로 전하는 특별한 순간, 한스</p>
+          <p>제품 및 매장 정보는 한스케이크 공식 홈페이지에서 확인하실 수 있습니다.</p>
+          <p>한스케이크 브랜드 및 매장 안내</p>
+          <p class="site-footer__copyright">© 한스케이크. All rights reserved.</p>
+        </div>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer navigation">
+        <a href="menu.html">Menu</a>
+        <a href="store.html">Store</a>
+        <a href="brand.html">Hans Story</a>
+        <a href="event.html">Event</a>
+        <a class="is-current" aria-current="page" href="special.html">Special</a>
+        <a class="site-footer__privacy" href="#">개인정보처리방침</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+
+<button class="to-top" type="button" aria-label="맨 위로 이동"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<!-- 기존 메뉴/맨위로 버튼 동작용 (원래 쓰던 파일 그대로) -->
 <script src="js/special.js"></script>
+
+<!-- 스크롤 등장 모션 (이 파일 안에 포함) -->
+<script>
+(function () {
+  var targets = document.querySelectorAll('[data-reveal]');
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    targets.forEach(function (el) { el.classList.add('is-visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-visible');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  targets.forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body>
 </html>
