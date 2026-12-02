@@ -435,3 +435,24 @@ html { scroll-padding-top: var(--header-height); }
   .menu-detail { margin-top: 0; }
   .menu-detail__primary { padding-top: calc(var(--header-height) + 24px); }
 }
+/* ===== 상세페이지 진입 모션 (클래스명 불필요) ===== */
+main img {
+  animation: detail-zoom 1.2s cubic-bezier(.2,.7,.2,1) backwards;
+}
+@keyframes detail-zoom {
+  from { opacity: 0; transform: scale(1.1); }
+}
+
+main h1,
+main h2 {
+  animation: detail-up .8s cubic-bezier(.2,.7,.2,1) backwards;
+}
+main h1 { animation-delay: .25s; }
+main h2 { animation-delay: .45s; }
+@keyframes detail-up {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main img, main h1, main h2 { animation: none; }
+}
