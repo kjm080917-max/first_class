@@ -1360,7 +1360,7 @@ html {
 }
 
 .hans-menu__title::before {
-    content: "OUR SIGNATURE";
+    content: none;
 }
 
 .hans-news > h2::before {
