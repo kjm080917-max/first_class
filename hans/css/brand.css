@@ -990,3 +990,14 @@
 .brand-intro .brand-intro__emphasis--orange{
   color:var(--color-brand-orange,#ff552e) !important;
 }
+
+
+/* 브랜드 히어로를 메뉴 서브페이지와 같은 레이아웃으로 적용 (기존 hero-n.png 유지) */
+.brand-page .brand-hero.hero-sec{position:relative;width:100%;height:clamp(480px,38vw,560px);margin-top:90px;overflow:hidden;background:#d8d1c9}
+.brand-page .brand-hero.hero-sec .menu-hero-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+.brand-page .brand-hero.hero-sec::after{position:absolute;z-index:1;inset:0;content:"";pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0) 60%)}
+.brand-page .brand-hero.hero-sec .hero-copy{position:absolute;z-index:2;top:auto;bottom:64px;left:50%;width:min(90%,1200px);transform:translateX(-50%);color:#fff;text-align:center;text-shadow:0 0 18px rgba(0,0,0,.2)}
+.brand-page .brand-hero.hero-sec .hero-copy h1{margin:0;color:#fff;font-size:clamp(40px,5vw,72px);font-weight:800;line-height:1;letter-spacing:.01em}
+.brand-page .brand-hero.hero-sec .hero-copy p{margin:16px 0 0;color:#fff;font-size:clamp(15px,1.4vw,20px);font-weight:700;line-height:1.5}
+@media(max-width:1024px){.brand-page .brand-hero.hero-sec{margin-top:60px}}
+@media(max-width:600px){.brand-page .brand-hero.hero-sec{height:440px}.brand-page .brand-hero.hero-sec .hero-copy{bottom:48px}.brand-page .brand-hero.hero-sec .hero-copy p{font-size:14px}}
